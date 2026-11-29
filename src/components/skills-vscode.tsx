@@ -18,7 +18,7 @@ const JSON_CODE = `{
     "name": "Mohamed Marzouk",
     "role": "Junior Frontend Engineer",
     "focus": ["Real-Time Architecture", "High-Performance Systems", "B2B SaaS"],
-    "experienceYears": 5
+    "experienceYears": 1
   },
   "coreTechStack": {
     "languages": ["TypeScript", "JavaScript (ESNext)", "HTML5", "CSS3/SCSS"],

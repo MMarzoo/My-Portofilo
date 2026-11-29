@@ -103,7 +103,7 @@ export function HeroSection() {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full space-y-8 sm:space-y-10">
         {/* Top Open-to-Work Status Rule */}
-        <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-border font-mono text-[11px] uppercase tracking-[0.14em]">
+        <div className="flex items-center pb-4 border-b border-border font-mono text-[11px] uppercase tracking-[0.14em]">
           <div className="flex items-center gap-2.5 text-foreground font-semibold">
             <span className="relative flex size-2.5 shrink-0">
               <span className="animate-ping motion-reduce:animate-none absolute inline-flex h-full w-full rounded-full bg-primary opacity-75" />
@@ -111,8 +111,6 @@ export function HeroSection() {
             </span>
             <span>{t("hero.liveStatus")}</span>
           </div>
-
-          <span className="text-muted-foreground">{t("hero.location")}</span>
         </div>
 
         {/* Asymmetric Editorial Spread */}
