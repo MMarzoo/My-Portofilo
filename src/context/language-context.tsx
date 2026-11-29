@@ -63,19 +63,17 @@ const translations = {
     "nav.toggleTheme": "Toggle Theme",
     "nav.toggleLanguage": "العربية",
 
-    // Live Hero
+    // Hero
     "hero.greeting": "Hello, I'm Mohamed Marzouk",
     "hero.roleBadge": "Junior Frontend Engineer",
-    "hero.liveStatus": "OPEN TO WORK - LIVE",
-    "hero.latencyLabel": "WS LATENCY",
-    "hero.cairoTimeLabel": "CAIRO LOCAL",
+    "hero.liveStatus": "OPEN TO WORK",
     "hero.roles": "Frontend Engineer|React|Next.js|WebSockets",
     "hero.headline":
       "Frontend Engineer crafting Real-Time, Scalable, and High-Performance Web Applications.",
     "hero.subheadline":
       "Building dynamic B2B SaaS platforms and real-time interfaces with React, Next.js, and WebSockets.",
     "hero.downloadCv": "Download CV",
-    "hero.viewProjects": "View Case Studies",
+    "hero.viewProjects": "View Projects",
     "hero.experienceBadge": "5+ Years of Production Experience",
     "hero.location": "Cairo, Egypt • Remote Worldwide",
     "hero.figCaption": "FIG. 01 — MOHAMED MARZOUK / CAIRO, EG",
@@ -88,7 +86,7 @@ const translations = {
     "metrics.subtitle":
       "Proven architectural improvements delivered across production systems and high-throughput platforms.",
     "metrics.editorialBio":
-      "Focused on deterministic state, low-latency streams, and sub-second interfaces that convert cleanly across desktop and mobile networks.",
+      "Focused on clean state management, real-time data synchronization, and responsive interfaces across desktop and mobile devices.",
     "metrics.item1.value": "+35%",
     "metrics.item1.title": "API Speed",
     "metrics.item1.desc":
@@ -100,7 +98,7 @@ const translations = {
     "metrics.item3.value": "-20%",
     "metrics.item3.title": "Drop-offs",
     "metrics.item3.desc":
-      "Reduced bounce rates through instant micro-frontends, sub-1s LCP, and friction-free UX.",
+      "Reduced bounce rates through instant micro-frontends, fast page loads, and friction-free UX.",
 
     // Chapter 02 — Skills
     "skills.chapter": "CHAPTER 02 — TECHNICAL STACK",
@@ -114,27 +112,18 @@ const translations = {
     "skills.copy": "Copy File",
     "skills.copied": "Copied!",
 
-    // Chapter 03 — Projects Case Studies
-    "projects.chapter": "CHAPTER 03 — SELECTED CASE STUDIES",
+    // Chapter 03 — Projects Cards
+    "projects.chapter": "CHAPTER 03 — SELECTED WORKS",
     "projects.badge": "03 / PROJECTS",
-    "projects.title": "Featured Case Studies",
+    "projects.title": "Featured Projects",
     "projects.subtitle":
       "Architecting resilient B2B SaaS, real-time community systems, and full-stack commerce platforms.",
-    "projects.label.problem": "THE PROBLEM",
-    "projects.label.role": "MY ROLE",
-    "projects.label.stack": "STACK",
-    "projects.label.outcome": "OUTCOME",
+    "projects.privateProject": "Private project",
 
     "projects.telnova.title": "TelNova B2B SaaS",
     "projects.telnova.subtitle": "Enterprise Fleet Telemetry & Operations Dashboard",
     "projects.telnova.desc":
-      "High-concurrency B2B platform engineered with dynamic tracking, Strapi headless CMS, and real-time WebSockets for sub-second telemetry visualization.",
-    "projects.telnova.problem":
-      "Dispatch teams faced delayed GPS telemetry and stale Strapi CMS state during peak high-concurrency operations.",
-    "projects.telnova.role":
-      "Architected the dynamic fleet tracking interface, binary WebSocket stream client, and Strapi headless synchronization layer.",
-    "projects.telnova.outcome":
-      "+35% faster API & telemetry sync, 24ms live stream latency across 1,420 connected fleet nodes.",
+      "High-concurrency B2B platform engineered with dynamic tracking, Strapi headless CMS, and real-time WebSockets for telemetry visualization.",
     "projects.telnova.tag1": "Dynamic Tracking",
     "projects.telnova.tag2": "Strapi CMS",
     "projects.telnova.tag3": "WebSockets",
@@ -143,12 +132,6 @@ const translations = {
     "projects.eshare.subtitle": "Real-Time Collaborative Community Marketplace",
     "projects.eshare.desc":
       "Interactive social library featuring low-latency Socket.io messaging, role-based access control (RBAC), and automated AI content moderation pipelines.",
-    "projects.eshare.problem":
-      "Multi-tier community members lacked instant P2P chat, granular permission routing, and fast safety checks on new book listings.",
-    "projects.eshare.role":
-      "Built Socket.io bidirectional messaging channels, Admin/Moderator/User RBAC routing guards, and automated AI moderation workflows.",
-    "projects.eshare.outcome":
-      "Sub-50ms P2P chat delivery, 3 enforced RBAC tiers, and 100% automated pre-publish content screening.",
     "projects.eshare.tag1": "Socket.io",
     "projects.eshare.tag2": "Role-Based Routing",
     "projects.eshare.tag3": "AI Moderation",
@@ -157,12 +140,6 @@ const translations = {
     "projects.mern.subtitle": "Scalable Digital Storefront & Merchant Suite",
     "projects.mern.desc":
       "End-to-end full stack commerce solution backed by Redux Toolkit for complex cart state, secure PayPal checkout integration, and custom dynamic theming.",
-    "projects.mern.problem":
-      "Complex multi-SKU cart transitions, uncoordinated async payment calls, and inconsistent theming caused funnel friction at checkout.",
-    "projects.mern.role":
-      "Implemented Redux Toolkit slices and async thunks, PayPal SDK checkout capture flow, JWT authentication, and adaptive theme tokens.",
-    "projects.mern.outcome":
-      "-20% checkout drop-offs, predictable Redux cart state across sessions, and verified end-to-end PayPal captures.",
     "projects.mern.tag1": "Redux Toolkit",
     "projects.mern.tag2": "PayPal Integration",
     "projects.mern.tag3": "Theming",
@@ -220,19 +197,17 @@ const translations = {
     "nav.toggleTheme": "تبديل المظهر",
     "nav.toggleLanguage": "English",
 
-    // Live Hero
+    // Hero
     "hero.greeting": "مرحباً، أنا محمد مرزوق",
     "hero.roleBadge": "مهندس واجهات أمامية أول",
-    "hero.liveStatus": "متاح للعمل - بث حي",
-    "hero.latencyLabel": "زمن الاستجابة",
-    "hero.cairoTimeLabel": "توقيت القاهرة",
+    "hero.liveStatus": "متاح للعمل",
     "hero.roles": "مهندس واجهات أمامية|React|Next.js|WebSockets",
     "hero.headline":
       "مهندس واجهات أمامية يصنع تطبيقات ويب فورية، قابلة للتوسع وفائقة الأداء.",
     "hero.subheadline":
       "بناء منصات B2B SaaS ديناميكية وواجهات تفاعلية لحظية باستخدام React و Next.js و WebSockets.",
     "hero.downloadCv": "تحميل السيرة الذاتية",
-    "hero.viewProjects": "استعراض دراسات الحالة",
+    "hero.viewProjects": "عرض المشاريع",
     "hero.experienceBadge": "+5 سنوات من الخبرة في بيئات الإنتاج",
     "hero.location": "القاهرة، مصر • متاح للعمل عن بعد عالمياً",
     "hero.figCaption": "شكل ٠١ — محمد مرزوق / القاهرة، مصر",
@@ -245,7 +220,7 @@ const translations = {
     "metrics.subtitle":
       "تحسينات معمارية مثبتة على بيئات الإنتاج الفعلية والأنظمة ذات الأحمال العالية.",
     "metrics.editorialBio":
-      "تركيز على إدارة الحالة بدقة، وتدفق البيانات منخفض التأخير، وواجهات سريعة التحميل تعمل بكفاءة على كل الأجهزة.",
+      "تركيز على إدارة الحالة بدقة، والمزامنة الفورية للبيانات، وواجهات سريعة التحميل تعمل بكفاءة على كل الأجهزة.",
     "metrics.item1.value": "+35%",
     "metrics.item1.title": "سرعة استجابة الـ API",
     "metrics.item1.desc":
@@ -255,9 +230,9 @@ const translations = {
     "metrics.item2.desc":
       "معمارية بروتوكولات WebSockets منخفضة التأخير وخوارزميات تسوية بيانات فورية.",
     "metrics.item3.value": "-20%",
-    "metrics.item3.desc":
-      "خفض معدلات المغادرة عبر الانتقال الفوري للواجهات، وتحميل أسرع بزمن LCP أقل من ثانية.",
     "metrics.item3.title": "تقليل معدل الارتداد",
+    "metrics.item3.desc":
+      "خفض معدلات المغادرة عبر الانتقال الفوري للواجهات، وتحميل أسرع وتجربة مستخدم سلسة.",
 
     // Chapter 02 — Skills
     "skills.chapter": "الفصل ٠٢ — البنية التقنية",
@@ -271,27 +246,18 @@ const translations = {
     "skills.copy": "نسخ الملف",
     "skills.copied": "تم النسخ!",
 
-    // Chapter 03 — Projects Case Studies
-    "projects.chapter": "الفصل ٠٣ — دراسات حالة مختارة",
+    // Chapter 03 — Projects Cards
+    "projects.chapter": "الفصل ٠٣ — أبرز الأعمال",
     "projects.badge": "٠٣ / المشاريع",
-    "projects.title": "دراسات الحالة المختارة",
+    "projects.title": "المشاريع المختارة",
     "projects.subtitle":
       "تطوير منصات B2B SaaS مرنة، وأنظمة مجتمعية تفاعلية، ومتاجر إلكترونية متكاملة.",
-    "projects.label.problem": "المشكلة",
-    "projects.label.role": "دوري",
-    "projects.label.stack": "التقنيات",
-    "projects.label.outcome": "النتائج",
+    "projects.privateProject": "مشروع خاص",
 
     "projects.telnova.title": "منصة TelNova B2B SaaS",
     "projects.telnova.subtitle": "لوحة تحكم وتتبع لحظي لأساطيل الاتصالات المؤسسية",
     "projects.telnova.desc":
-      "منصة مؤسسية ضخمة تدعم التتبع الحي للأساطيل، والتكامل مع Strapi CMS، واستخدام WebSockets لعرض البيانات بأقل من ثانية تأخير.",
-    "projects.telnova.problem":
-      "واجهت فرق التشغيل تأخراً في تحديث بيانات التتبع الحي وتزامن Strapi CMS أثناء ذروة الطلبات المتزامنة.",
-    "projects.telnova.role":
-      "تصميم واجهة التتبع الديناميكي للأسطول، وتطوير طبقة WebSockets الفورية والربط مع Strapi CMS.",
-    "projects.telnova.outcome":
-      "تسريع المزامنة والـ API بنسبة +35%، وزمن تأخير 24ms عبر 1,420 عقدة تتبع متصلة.",
+      "منصة مؤسسية تدعم التتبع الحي للأساطيل، والتكامل مع Strapi CMS، واستخدام WebSockets لعرض البيانات لحظياً.",
     "projects.telnova.tag1": "تتبع ديناميكي",
     "projects.telnova.tag2": "Strapi CMS",
     "projects.telnova.tag3": "WebSockets",
@@ -299,13 +265,7 @@ const translations = {
     "projects.eshare.title": "منصة Eshare Books",
     "projects.eshare.subtitle": "سوق ومكتبة تفاعلية للمجتمعات في الوقت الفعلي",
     "projects.eshare.desc":
-      "منصة مجتمعية متقدمة تتضمن مراسلة فورية باستخدام Socket.io، ونظام حماية وتحكم بالصلاحيات حسب الأدوار (RBAC)، وتدقيق محتوى ذكي آلي.",
-    "projects.eshare.problem":
-      "افتقر المستخدمون إلى محادثة فورية موثوقة وصلاحيات دقيقة حسب الأدوار مع فحص تلقائي للمحتوى المنشور.",
-    "projects.eshare.role":
-      "تطوير قنوات مراسلة Socket.io الفورية، وتوجيه الصلاحيات (Admin/Moderator/User) ومسار التدقيق الآلي بالذكاء الاصطناعي.",
-    "projects.eshare.outcome":
-      "توصيل رسائل بأقل من 50ms، و3 مستويات صلاحيات محمية، وتدقيق آلي بنسبة 100% قبل النشر.",
+      "منصة مجتمعية تتضمن مراسلة فورية باستخدام Socket.io، ونظام تحكم بالصلاحيات حسب الأدوار (RBAC)، وتدقيق محتوى ذكي آلي.",
     "projects.eshare.tag1": "Socket.io",
     "projects.eshare.tag2": "توجيه حسب الأدوار",
     "projects.eshare.tag3": "تدقيق ذكي آلي",
@@ -314,12 +274,6 @@ const translations = {
     "projects.mern.subtitle": "منصة تجارة إلكترونية وإدارة تجار متكاملة",
     "projects.mern.desc":
       "حل تجارة إلكترونية شامل يعتمد على Redux Toolkit لإدارة سلة المشتريات المعقدة، وبوابة PayPal للدفع، ونظام سمات تفاعلي.",
-    "projects.mern.problem":
-      "تسببت تعقيدات سلة المشتريات وحالات الدفع غير المتزامنة وتباين السمات في ارتفاع معدل مغادرة الدفع.",
-    "projects.mern.role":
-      "بناء مخازن Redux Toolkit والـ Async Thunks، وربط بوابة PayPal SDK، ومصادقة JWT، ونظام السمات المتكيف.",
-    "projects.mern.outcome":
-      "خفض مغادرة الدفع بنسبة -20%، وتوحيد حالة السلة بدقة مع إتمام مدفوعات PayPal بالكامل.",
     "projects.mern.tag1": "Redux Toolkit",
     "projects.mern.tag2": "تكامل PayPal",
     "projects.mern.tag3": "سمات مخصصة",

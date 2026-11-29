@@ -51,7 +51,7 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Mohamed Marzouk | Frontend Engineer — Editorial Portfolio",
+  title: "Mohamed Marzouk | Frontend Engineer",
   description:
     "Frontend Engineer crafting Real-Time, Scalable, and High-Performance Web Applications with React, Next.js, and WebSockets.",
   keywords: [

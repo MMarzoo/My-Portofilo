@@ -36,7 +36,7 @@ export const LazyProjectsEditorial = dynamic(
     ),
   {
     loading: () => (
-      <SectionFallback id="projects" minHeightClass="min-h-[820px]" />
+      <SectionFallback id="projects" minHeightClass="min-h-[460px]" />
     ),
   }
 );

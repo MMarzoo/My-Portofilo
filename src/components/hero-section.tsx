@@ -14,76 +14,6 @@ import { Magnetic } from "@/components/magnetic";
 import { useI18n } from "@/context/language-context";
 
 const SCRAMBLE_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/+#";
-const LATENCY_SAMPLES = [18, 21, 19, 23, 17, 20, 22, 19];
-
-function formatCairoTime(now: Date): string {
-  return new Intl.DateTimeFormat("en-GB", {
-    timeZone: "Africa/Cairo",
-    hour: "2-digit",
-    minute: "2-digit",
-    second: "2-digit",
-    hour12: false,
-  }).format(now);
-}
-
-/**
- * Isolated 1-second leaf widget so live latency and Cairo clock ticks
- * do not re-render the hero headline or portrait Image.
- */
-function HeroLiveTelemetry() {
-  const { t } = useI18n();
-  const [tick, setTick] = React.useState<number | null>(null);
-
-  React.useEffect(() => {
-    const updateTick = () => setTick(Date.now());
-    const initialTimer = window.setTimeout(updateTick, 0);
-    const interval = window.setInterval(updateTick, 1000);
-    return () => {
-      window.clearTimeout(initialTimer);
-      window.clearInterval(interval);
-    };
-  }, []);
-
-  const latency =
-    tick === null ? 18 : LATENCY_SAMPLES[Math.floor(tick / 1000) % LATENCY_SAMPLES.length];
-  const cairoTime =
-    tick === null ? "--:--:--" : formatCairoTime(new Date(tick));
-
-  return (
-    <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 pb-4 border-b border-border font-mono text-[11px] uppercase tracking-[0.14em]">
-      {/* Pulsing red live status dot + OPEN TO WORK - LIVE */}
-      <div className="flex items-center gap-2.5 text-foreground font-semibold">
-        <span className="relative flex size-2.5 shrink-0">
-          <span className="animate-ping motion-reduce:animate-none absolute inline-flex h-full w-full rounded-full bg-primary opacity-75" />
-          <span className="relative inline-flex rounded-full size-2.5 bg-primary" />
-        </span>
-        <span>{t("hero.liveStatus")}</span>
-      </div>
-
-      {/* Live edge latency + Cairo local clock */}
-      <div
-        dir="ltr"
-        className="flex flex-wrap items-center gap-4 sm:gap-6 text-muted-foreground"
-      >
-        <div className="flex items-center gap-1.5">
-          <span>{t("hero.latencyLabel")}:</span>
-          <span className="text-primary font-semibold tabular-nums">
-            {latency}ms
-          </span>
-        </div>
-        <span aria-hidden="true" className="text-border">
-          /
-        </span>
-        <div className="flex items-center gap-1.5">
-          <span>{t("hero.cairoTimeLabel")}:</span>
-          <span className="text-foreground font-semibold tabular-nums">
-            {cairoTime} EET
-          </span>
-        </div>
-      </div>
-    </div>
-  );
-}
 
 /**
  * Isolated role rotator with crisp scramble effect that falls back to static
@@ -172,8 +102,18 @@ export function HeroSection() {
       className="relative overflow-x-clip pt-6 pb-14 sm:pt-8 sm:pb-16 lg:pt-10 lg:pb-24 border-b border-border"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full space-y-8 sm:space-y-10">
-        {/* Top Live Telemetry Bar */}
-        <HeroLiveTelemetry />
+        {/* Top Open-to-Work Status Rule */}
+        <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-border font-mono text-[11px] uppercase tracking-[0.14em]">
+          <div className="flex items-center gap-2.5 text-foreground font-semibold">
+            <span className="relative flex size-2.5 shrink-0">
+              <span className="animate-ping motion-reduce:animate-none absolute inline-flex h-full w-full rounded-full bg-primary opacity-75" />
+              <span className="relative inline-flex rounded-full size-2.5 bg-primary" />
+            </span>
+            <span>{t("hero.liveStatus")}</span>
+          </div>
+
+          <span className="text-muted-foreground">{t("hero.location")}</span>
+        </div>
 
         {/* Asymmetric Editorial Spread */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 items-end">
@@ -240,7 +180,6 @@ export function HeroSection() {
 
             {/* Editorial Metadata Strip */}
             <div className="mt-8 sm:mt-10 pt-5 border-t border-border w-full flex flex-wrap items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-[0.12em] text-muted-foreground">
-              <span>{t("hero.location")}</span>
               <span>{t("hero.experienceBadge")}</span>
               <a
                 href="#about"

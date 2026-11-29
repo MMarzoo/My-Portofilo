@@ -32,7 +32,7 @@ const JSON_CODE = `{
     "optimizations": ["SSR / SSG / ISR", "Edge Middleware", "Micro-Frontends", "Bundle Splitting"],
     "quality": ["Clean Architecture", "Atomic Design", "Design Systems", "Web Accessibility (WCAG)"]
   },
-  "status": "OPEN TO WORK - LIVE"
+  "status": "OPEN TO WORK"
 }`;
 
 const TSX_CODE = `import React from 'react';
@@ -62,7 +62,7 @@ export default function RealTimeApp() {
   return (
     <NextApp ssr={true} edgeReady={true}>
       <StateStore engine="Redux Toolkit" />
-      <WebSockets stream="binary-telemetry" latency="<25ms" />
+      <WebSockets stream="real-time-telemetry" />
     </NextApp>
   );
 }`;
@@ -72,13 +72,13 @@ const CONFIG_CODE = `export const DeveloperConfig = {
     handle: "@MMarzoo",
     title: "Junior Frontend Engineer",
     stack: ["TypeScript", "Next.js", "Tailwind CSS", "Redux Toolkit", "WebSockets", "Framer Motion", "shadcn/ui"],
-    methodologies: ["CI/CD", "Design Tokens", "Agile", "Test-Driven Development"]
+    methodologies: ["CI/CD", "Design Tokens", "Agile", "Clean Architecture"]
   },
-  performanceStandards: {
-    lighthouseScore: 98,
-    firstContentfulPaint: "<0.8s",
-    largestContentfulPaint: "<1.2s",
-    cumulativeLayoutShift: 0.01
+  engineeringPrinciples: {
+    strictTypeScript: true,
+    rtlLayoutSupport: true,
+    reducedMotionRespect: true,
+    semanticAccessibility: true
   }
 } as const;`;
 

@@ -117,7 +117,7 @@ export default async function Image() {
                 background: "#F0525B",
               }}
             />
-            <span>OPEN TO WORK — LIVE</span>
+            <span>OPEN TO WORK</span>
           </div>
         </div>
 
@@ -161,7 +161,7 @@ export default async function Image() {
               color: "#A8A29E",
             }}
           >
-            Editorial engineering dossiers: TelNova B2B SaaS, Eshare Books & MERN Commerce.
+            Featured projects: TelNova B2B SaaS, Eshare Books & MERN E-Commerce.
           </p>
         </div>
 

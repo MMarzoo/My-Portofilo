@@ -101,7 +101,7 @@ export function MetricsSection() {
       suffix: "%",
       title: t("metrics.item3.title"),
       desc: t("metrics.item3.desc"),
-      detail: "Sub-second LCP & Instant Client Routing",
+      detail: "Fast Initial Rendering & Instant Routing",
     },
   ];
 
