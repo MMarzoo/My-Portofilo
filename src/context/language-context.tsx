@@ -1,6 +1,13 @@
 "use client";
 
-import React, { createContext, useContext, useState, useEffect } from "react";
+import React, {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useSyncExternalStore,
+} from "react";
 
 export type Language = "en" | "ar";
 
@@ -10,6 +17,36 @@ interface LanguageContextType {
   setLanguage: (lang: Language) => void;
   toggleLanguage: () => void;
   t: (key: string) => string;
+}
+
+const LANG_STORAGE_KEY = "preferred_lang";
+const LANG_CHANGE_EVENT = "portfolio:language-change";
+
+function subscribeToLanguage(callback: () => void) {
+  const handleStorage = (event: StorageEvent) => {
+    if (event.key === null || event.key === LANG_STORAGE_KEY) {
+      callback();
+    }
+  };
+  window.addEventListener(LANG_CHANGE_EVENT, callback);
+  window.addEventListener("storage", handleStorage);
+  return () => {
+    window.removeEventListener(LANG_CHANGE_EVENT, callback);
+    window.removeEventListener("storage", handleStorage);
+  };
+}
+
+function getLanguageSnapshot(): Language {
+  try {
+    const saved = window.localStorage.getItem(LANG_STORAGE_KEY);
+    return saved === "ar" ? "ar" : "en";
+  } catch {
+    return "en";
+  }
+}
+
+function getServerLanguageSnapshot(): Language {
+  return "en";
 }
 
 const translations = {
@@ -216,47 +253,59 @@ const translations = {
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [language, setLanguageState] = useState<Language>("en");
-
-  useEffect(() => {
-    const saved = localStorage.getItem("preferred_lang") as Language | null;
-    if (saved && (saved === "en" || saved === "ar")) {
-      setLanguageState(saved);
-      document.documentElement.setAttribute("dir", saved === "ar" ? "rtl" : "ltr");
-      document.documentElement.setAttribute("lang", saved);
-    }
-  }, []);
-
-  const setLanguage = (lang: Language) => {
-    setLanguageState(lang);
-    localStorage.setItem("preferred_lang", lang);
-    document.documentElement.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
-    document.documentElement.setAttribute("lang", lang);
-  };
-
-  const toggleLanguage = () => {
-    const next = language === "en" ? "ar" : "en";
-    setLanguage(next);
-  };
-
-  const t = (key: string): string => {
-    const dict = translations[language] || translations.en;
-    return (dict as Record<string, string>)[key] || key;
-  };
+  const language = useSyncExternalStore(
+    subscribeToLanguage,
+    getLanguageSnapshot,
+    getServerLanguageSnapshot
+  );
 
   const direction: "ltr" | "rtl" = language === "ar" ? "rtl" : "ltr";
 
+  useEffect(() => {
+    document.documentElement.setAttribute("dir", direction);
+    document.documentElement.setAttribute("lang", language);
+  }, [direction, language]);
+
+  const setLanguage = useCallback((lang: Language) => {
+    try {
+      window.localStorage.setItem(LANG_STORAGE_KEY, lang);
+    } catch {
+      // Ignore storage access errors in restricted browsing contexts
+    }
+    document.documentElement.setAttribute(
+      "dir",
+      lang === "ar" ? "rtl" : "ltr"
+    );
+    document.documentElement.setAttribute("lang", lang);
+    window.dispatchEvent(new Event(LANG_CHANGE_EVENT));
+  }, []);
+
+  const toggleLanguage = useCallback(() => {
+    setLanguage(language === "en" ? "ar" : "en");
+  }, [language, setLanguage]);
+
+  const t = useCallback(
+    (key: string): string => {
+      const dict = translations[language] || translations.en;
+      return (dict as Record<string, string>)[key] || key;
+    },
+    [language]
+  );
+
+  const contextValue = useMemo(
+    () => ({
+      language,
+      direction,
+      setLanguage,
+      toggleLanguage,
+      t,
+    }),
+    [language, direction, setLanguage, toggleLanguage, t]
+  );
+
   return (
-    <LanguageContext.Provider
-      value={{
-        language,
-        direction,
-        setLanguage,
-        toggleLanguage,
-        t,
-      }}
-    >
-      <div dir={direction} className="min-h-screen">
+    <LanguageContext.Provider value={contextValue}>
+      <div dir={direction} className="min-h-screen w-full">
         {children}
       </div>
     </LanguageContext.Provider>

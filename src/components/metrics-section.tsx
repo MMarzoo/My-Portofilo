@@ -1,20 +1,15 @@
 "use client";
 
 import * as React from "react";
-import { motion, useInView } from "framer-motion";
+import {
+  m,
+  animate,
+  motionValue,
+  useInView,
+  useReducedMotion,
+} from "framer-motion";
 import { Gauge, Zap, TrendingDown, CheckCircle2 } from "lucide-react";
 import { useI18n } from "@/context/language-context";
-
-interface MetricCardProps {
-  value: number;
-  prefix?: string;
-  suffix?: string;
-  title: string;
-  description: string;
-  icon: React.ReactNode;
-  delay?: number;
-  accentColor?: "sky" | "emerald" | "indigo";
-}
 
 function NumberTicker({
   value,
@@ -25,37 +20,44 @@ function NumberTicker({
   prefix?: string;
   suffix?: string;
 }) {
-  const [displayValue, setDisplayValue] = React.useState(0);
-  const ref = React.useRef<HTMLSpanElement>(null);
-  const isInView = useInView(ref, { once: true, margin: "-50px" });
+  const shouldReduceMotion = useReducedMotion();
+  const containerRef = React.useRef<HTMLSpanElement>(null);
+  const numberRef = React.useRef<HTMLSpanElement>(null);
+  const isInView = useInView(containerRef, { once: true, margin: "-40px" });
 
   React.useEffect(() => {
-    if (!isInView) return;
+    const el = numberRef.current;
+    if (!el || !isInView) return;
 
-    let start = 0;
-    const end = value;
-    const duration = 1600; // ms
-    const stepTime = 25;
-    const steps = duration / stepTime;
-    const increment = end / steps;
+    if (shouldReduceMotion) {
+      el.textContent = String(value);
+      return;
+    }
 
-    const timer = setInterval(() => {
-      start += increment;
-      if (start >= end) {
-        setDisplayValue(end);
-        clearInterval(timer);
-      } else {
-        setDisplayValue(Math.floor(start));
-      }
-    }, stepTime);
+    const mv = motionValue(0);
+    const unsubscribe = mv.on("change", (latest) => {
+      el.textContent = String(Math.round(latest));
+    });
 
-    return () => clearInterval(timer);
-  }, [isInView, value]);
+    const controls = animate(mv, value, {
+      duration: 1.35,
+      ease: [0.22, 1, 0.36, 1],
+    });
+
+    return () => {
+      controls.stop();
+      unsubscribe();
+    };
+  }, [isInView, value, shouldReduceMotion]);
 
   return (
-    <span ref={ref} className="font-mono tabular-nums">
+    <span
+      ref={containerRef}
+      dir="ltr"
+      className="inline-block font-mono tabular-nums"
+    >
       {prefix}
-      {displayValue}
+      <span ref={numberRef}>{value}</span>
       {suffix}
     </span>
   );
@@ -63,6 +65,7 @@ function NumberTicker({
 
 export function MetricsSection() {
   const { t } = useI18n();
+  const shouldReduceMotion = useReducedMotion();
 
   const metrics = [
     {
@@ -71,8 +74,7 @@ export function MetricsSection() {
       suffix: "%",
       title: t("metrics.item1.title"),
       desc: t("metrics.item1.desc"),
-      icon: <Gauge className="size-6 text-sky-500" />,
-      accentColor: "sky" as const,
+      icon: <Gauge className="size-5 sm:size-6 text-sky-500" />,
       detail: "Optimized SWR & Edge Middleware",
     },
     {
@@ -81,8 +83,7 @@ export function MetricsSection() {
       suffix: "%",
       title: t("metrics.item2.title"),
       desc: t("metrics.item2.desc"),
-      icon: <Zap className="size-6 text-emerald-500" />,
-      accentColor: "emerald" as const,
+      icon: <Zap className="size-5 sm:size-6 text-emerald-500" />,
       detail: "Binary WebSockets & State Reconciliation",
     },
     {
@@ -91,67 +92,69 @@ export function MetricsSection() {
       suffix: "%",
       title: t("metrics.item3.title"),
       desc: t("metrics.item3.desc"),
-      icon: <TrendingDown className="size-6 text-rose-500" />,
-      accentColor: "indigo" as const,
+      icon: <TrendingDown className="size-5 sm:size-6 text-rose-500" />,
       detail: "Sub-second LCP & Instant Client Routing",
     },
   ];
 
   return (
-    <section id="metrics" className="py-20 lg:py-28 relative">
+    <section id="metrics" className="py-14 sm:py-16 lg:py-22 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
+        <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+          <m.div
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-primary/20 bg-primary/10 text-primary text-xs font-semibold uppercase tracking-wider mb-4"
+            transition={{ duration: 0.45, ease: "easeOut" }}
+            className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-primary/20 bg-primary/10 text-primary text-xs font-semibold uppercase tracking-wider mb-3"
           >
             <CheckCircle2 className="size-3.5" />
             <span>{t("metrics.badge")}</span>
-          </motion.div>
+          </m.div>
 
-          <motion.h2
-            initial={{ opacity: 0, y: 16 }}
+          <m.h2
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-foreground mb-4"
+            transition={{ duration: 0.45, delay: 0.08, ease: "easeOut" }}
+            className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-foreground mb-3"
           >
             {t("metrics.title")}
-          </motion.h2>
+          </m.h2>
 
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
+          <m.p
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="text-base sm:text-lg text-muted-foreground"
+            transition={{ duration: 0.45, delay: 0.14, ease: "easeOut" }}
+            className="text-sm sm:text-base text-muted-foreground"
           >
             {t("metrics.subtitle")}
-          </motion.p>
+          </m.p>
         </div>
 
         {/* 3 Metric Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6">
           {metrics.map((metric, idx) => (
-            <motion.div
-              key={idx}
-              initial={{ opacity: 0, y: 24 }}
+            <m.div
+              key={metric.detail}
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: idx * 0.15 }}
-              className="group relative rounded-2xl border border-border/80 bg-card/60 backdrop-blur-md p-8 hover:border-primary/50 transition-all duration-300 shadow-sm hover:shadow-xl hover:-translate-y-1"
+              whileHover={shouldReduceMotion ? undefined : { y: -4 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{
+                duration: 0.45,
+                delay: idx * 0.1,
+                ease: "easeOut",
+              }}
+              className="group relative min-w-0 rounded-2xl border border-border/80 bg-card/65 backdrop-blur-md p-6 sm:p-7 hover:border-primary/50 shadow-sm hover:shadow-xl transition-[border-color,box-shadow] duration-300"
             >
-              {/* Background gradient on hover */}
               <div className="absolute inset-0 rounded-2xl bg-gradient-to-b from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
 
               <div className="relative z-10 flex flex-col h-full text-start">
-                {/* Icon & Mini Tag */}
-                <div className="flex items-center justify-between mb-6">
-                  <div className="p-3 rounded-xl bg-background/80 border border-border/80 shadow-xs">
+                <div className="flex items-center justify-between gap-2 mb-5">
+                  <div className="p-2.5 rounded-xl bg-background/80 border border-border/80 shadow-xs">
                     {metric.icon}
                   </div>
                   <span className="text-[11px] font-mono text-muted-foreground bg-muted/60 px-2.5 py-1 rounded-md">
@@ -159,8 +162,7 @@ export function MetricsSection() {
                   </span>
                 </div>
 
-                {/* Animated Number Ticker */}
-                <div className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-foreground mb-2 group-hover:text-primary transition-colors">
+                <div className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-foreground mb-1.5 group-hover:text-primary transition-colors">
                   <NumberTicker
                     value={metric.value}
                     prefix={metric.prefix}
@@ -168,23 +170,20 @@ export function MetricsSection() {
                   />
                 </div>
 
-                {/* Metric Title */}
-                <h3 className="text-lg sm:text-xl font-bold text-foreground mb-3">
+                <h3 className="text-base sm:text-lg font-bold text-foreground mb-2">
                   {metric.title}
                 </h3>
 
-                {/* Metric Description */}
-                <p className="text-sm text-muted-foreground leading-relaxed flex-grow">
+                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed flex-grow">
                   {metric.desc}
                 </p>
 
-                {/* Technical Footnote */}
-                <div className="mt-6 pt-4 border-t border-border/60 flex items-center gap-2 text-xs font-mono text-muted-foreground/90">
-                  <span className="size-1.5 rounded-full bg-emerald-500" />
-                  <span>{metric.detail}</span>
+                <div className="mt-5 pt-3.5 border-t border-border/60 flex items-center gap-2 text-xs font-mono text-muted-foreground/90">
+                  <span className="size-1.5 rounded-full bg-emerald-500 shrink-0" />
+                  <span className="truncate">{metric.detail}</span>
                 </div>
               </div>
-            </motion.div>
+            </m.div>
           ))}
         </div>
       </div>

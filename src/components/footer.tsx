@@ -1,8 +1,7 @@
 "use client";
 
 import * as React from "react";
-import Link from "next/link";
-import { ArrowUp, Mail, Heart } from "lucide-react";
+import { ArrowUp, Mail } from "lucide-react";
 import { GithubIcon, LinkedinIcon, WhatsAppIcon } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { useI18n } from "@/context/language-context";
@@ -11,16 +10,22 @@ export function Footer() {
   const { t } = useI18n();
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    window.scrollTo({
+      top: 0,
+      behavior: prefersReducedMotion ? "auto" : "smooth",
+    });
   };
 
   return (
-    <footer className="border-t border-border/60 bg-background/80 backdrop-blur-md py-12 relative">
+    <footer className="border-t border-border/60 bg-background/80 backdrop-blur-md pt-10 pb-24 md:py-10 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-5">
           {/* Logo & Info */}
           <div className="flex items-center gap-3">
-            <div className="flex items-center justify-center size-9 rounded-xl bg-gradient-to-br from-sky-500 to-indigo-600 text-white font-mono font-bold text-sm shadow-sm">
+            <div className="flex items-center justify-center size-9 rounded-xl bg-gradient-to-br from-sky-500 to-indigo-600 text-white font-mono font-bold text-sm shadow-sm shrink-0">
               MM
             </div>
             <div className="flex flex-col text-start">
@@ -39,7 +44,7 @@ export function Footer() {
           </p>
 
           {/* Socials & Back To Top */}
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
             <Button
               asChild
               variant="ghost"
@@ -99,7 +104,7 @@ export function Footer() {
               </a>
             </Button>
 
-            <div className="h-4 w-[1px] bg-border/60 mx-1" />
+            <div className="h-4 w-px bg-border/60 mx-1" />
 
             <Button
               variant="outline"

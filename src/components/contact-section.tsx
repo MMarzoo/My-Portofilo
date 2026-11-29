@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { motion } from "framer-motion";
+import { m, useReducedMotion } from "framer-motion";
 import {
   Mail,
   Send,
@@ -19,6 +19,7 @@ import { useI18n } from "@/context/language-context";
 
 export function ContactSection() {
   const { t } = useI18n();
+  const shouldReduceMotion = useReducedMotion();
 
   const [formState, setFormState] = React.useState({
     name: "",
@@ -41,8 +42,7 @@ export function ContactSection() {
     if (!formState.name || !formState.email || !formState.message) return;
 
     setIsSubmitting(true);
-    // Simulate high-speed form submission
-    await new Promise((resolve) => setTimeout(resolve, 800));
+    await new Promise((resolve) => setTimeout(resolve, 650));
     setIsSubmitting(false);
     setIsSubmitted(true);
     setFormState({ name: "", email: "", message: "" });
@@ -61,53 +61,53 @@ export function ContactSection() {
   };
 
   return (
-    <section id="contact" className="py-20 lg:py-28 relative">
+    <section id="contact" className="py-14 sm:py-16 lg:py-22 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
+        <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+          <m.div
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-sky-500/20 bg-sky-500/10 text-sky-600 dark:text-sky-400 text-xs font-semibold uppercase tracking-wider mb-4"
+            transition={{ duration: 0.45, ease: "easeOut" }}
+            className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-sky-500/20 bg-sky-500/10 text-sky-600 dark:text-sky-400 text-xs font-semibold uppercase tracking-wider mb-3"
           >
             <MessageSquare className="size-3.5" />
             <span>{t("contact.badge")}</span>
-          </motion.div>
+          </m.div>
 
-          <motion.h2
-            initial={{ opacity: 0, y: 16 }}
+          <m.h2
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-foreground mb-4"
+            transition={{ duration: 0.45, delay: 0.08, ease: "easeOut" }}
+            className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-foreground mb-3"
           >
             {t("contact.title")}
-          </motion.h2>
+          </m.h2>
 
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
+          <m.p
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="text-base sm:text-lg text-muted-foreground"
+            transition={{ duration: 0.45, delay: 0.14, ease: "easeOut" }}
+            className="text-sm sm:text-base text-muted-foreground"
           >
             {t("contact.subtitle")}
-          </motion.p>
+          </m.p>
         </div>
 
-        {/* Two-Column Grid: Left Contact Info & Socials, Right Contact Form */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 max-w-6xl mx-auto">
-          {/* Left Column: Direct Contacts & Social Cards */}
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="lg:col-span-5 flex flex-col justify-between space-y-6"
+        {/* Two-Column Grid (vertical reveal only to prevent RTL/mobile horizontal overflow) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 max-w-6xl mx-auto">
+          {/* Contact Info & Channels */}
+          <m.div
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.5, ease: "easeOut" }}
+            className="lg:col-span-5 min-w-0 flex flex-col justify-between space-y-5"
           >
-            <div className="space-y-4">
+            <div className="space-y-3 text-start">
               <h3 className="text-xl sm:text-2xl font-bold text-foreground">
                 Get in Direct Contact
               </h3>
@@ -120,17 +120,17 @@ export function ContactSection() {
 
             {/* Contact Channels */}
             <div className="space-y-3">
-              {/* Email Card with Copy button */}
-              <div className="rounded-2xl border border-border/80 bg-card/60 backdrop-blur-md p-4 flex items-center justify-between group hover:border-sky-500/50 transition-colors">
-                <div className="flex items-center gap-3">
-                  <div className="p-2.5 rounded-xl bg-sky-500/10 text-sky-500">
+              {/* Email Card */}
+              <div className="rounded-2xl border border-border/80 bg-card/65 backdrop-blur-md p-3.5 sm:p-4 flex items-center justify-between gap-2 group hover:border-sky-500/50 transition-colors min-w-0">
+                <div className="flex items-center gap-3 min-w-0 flex-1">
+                  <div className="p-2.5 rounded-xl bg-sky-500/10 text-sky-500 shrink-0">
                     <Mail className="size-5" />
                   </div>
-                  <div className="flex flex-col text-start">
+                  <div className="flex flex-col text-start min-w-0">
                     <span className="text-xs text-muted-foreground">Email</span>
                     <a
                       href={`mailto:${emailAddress}`}
-                      className="text-sm font-semibold text-foreground hover:text-sky-500 transition-colors"
+                      className="text-sm font-semibold text-foreground hover:text-sky-500 transition-colors truncate"
                     >
                       {emailAddress}
                     </a>
@@ -141,7 +141,7 @@ export function ContactSection() {
                   variant="ghost"
                   size="icon"
                   onClick={copyEmail}
-                  className="size-8 rounded-lg text-muted-foreground hover:text-foreground"
+                  className="size-8 rounded-lg text-muted-foreground hover:text-foreground shrink-0"
                   title="Copy email address"
                 >
                   {copiedEmail ? (
@@ -153,7 +153,7 @@ export function ContactSection() {
               </div>
 
               {/* WhatsApp Card */}
-              <div className="rounded-2xl border border-border/80 bg-card/60 backdrop-blur-md p-4 flex items-center justify-between group hover:border-[#25D366]/50 transition-colors">
+              <div className="rounded-2xl border border-border/80 bg-card/65 backdrop-blur-md p-3.5 sm:p-4 flex items-center justify-between gap-2 group hover:border-[#25D366]/50 transition-colors min-w-0">
                 <a
                   href={whatsappUrl}
                   target="_blank"
@@ -161,18 +161,23 @@ export function ContactSection() {
                   className="flex items-center gap-3 flex-1 min-w-0"
                   aria-label={t("contact.whatsapp")}
                 >
-                  <div className="p-2.5 rounded-xl bg-[#25D366]/10 text-[#25D366] group-hover:scale-105 transition-transform">
+                  <div className="p-2.5 rounded-xl bg-[#25D366]/10 text-[#25D366] shrink-0">
                     <WhatsAppIcon className="size-5" />
                   </div>
                   <div className="flex flex-col text-start min-w-0">
-                    <span className="text-xs text-muted-foreground">{t("contact.whatsapp")}</span>
-                    <span className="text-sm font-semibold text-foreground group-hover:text-[#25D366] transition-colors font-mono">
+                    <span className="text-xs text-muted-foreground">
+                      {t("contact.whatsapp")}
+                    </span>
+                    <span
+                      dir="ltr"
+                      className="text-sm font-semibold text-foreground group-hover:text-[#25D366] transition-colors font-mono truncate"
+                    >
                       {whatsappNumber}
                     </span>
                   </div>
                 </a>
 
-                <div className="flex items-center gap-1">
+                <div className="flex items-center gap-1 shrink-0">
                   <Button
                     variant="ghost"
                     size="icon"
@@ -203,20 +208,20 @@ export function ContactSection() {
                 href={githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-2xl border border-border/80 bg-card/60 backdrop-blur-md p-4 flex items-center justify-between group hover:border-foreground/50 transition-colors block"
+                className="rounded-2xl border border-border/80 bg-card/65 backdrop-blur-md p-3.5 sm:p-4 flex items-center justify-between gap-2 group hover:border-foreground/50 transition-colors min-w-0"
               >
-                <div className="flex items-center gap-3">
-                  <div className="p-2.5 rounded-xl bg-foreground/10 text-foreground">
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="p-2.5 rounded-xl bg-foreground/10 text-foreground shrink-0">
                     <GithubIcon className="size-5" />
                   </div>
-                  <div className="flex flex-col text-start">
+                  <div className="flex flex-col text-start min-w-0">
                     <span className="text-xs text-muted-foreground">GitHub</span>
-                    <span className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors">
+                    <span className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors truncate">
                       github.com/MMarzoo
                     </span>
                   </div>
                 </div>
-                <ArrowUpRight className="size-4 text-muted-foreground group-hover:text-foreground transition-colors rtl:-scale-x-100" />
+                <ArrowUpRight className="size-4 text-muted-foreground group-hover:text-foreground transition-colors shrink-0 rtl:-scale-x-100" />
               </a>
 
               {/* LinkedIn Link */}
@@ -224,42 +229,45 @@ export function ContactSection() {
                 href={linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-2xl border border-border/80 bg-card/60 backdrop-blur-md p-4 flex items-center justify-between group hover:border-[#0a66c2]/50 transition-colors block"
+                className="rounded-2xl border border-border/80 bg-card/65 backdrop-blur-md p-3.5 sm:p-4 flex items-center justify-between gap-2 group hover:border-[#0a66c2]/50 transition-colors min-w-0"
               >
-                <div className="flex items-center gap-3">
-                  <div className="p-2.5 rounded-xl bg-[#0a66c2]/10 text-[#0a66c2]">
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="p-2.5 rounded-xl bg-[#0a66c2]/10 text-[#0a66c2] shrink-0">
                     <LinkedinIcon className="size-5" />
                   </div>
-                  <div className="flex flex-col text-start">
-                    <span className="text-xs text-muted-foreground">LinkedIn</span>
-                    <span className="text-sm font-semibold text-foreground group-hover:text-[#0a66c2] transition-colors">
+                  <div className="flex flex-col text-start min-w-0">
+                    <span className="text-xs text-muted-foreground">
+                      LinkedIn
+                    </span>
+                    <span className="text-sm font-semibold text-foreground group-hover:text-[#0a66c2] transition-colors truncate">
                       linkedin.com/in/mohamed-marzoukk
                     </span>
                   </div>
                 </div>
-                <ArrowUpRight className="size-4 text-muted-foreground group-hover:text-[#0a66c2] transition-colors rtl:-scale-x-100" />
+                <ArrowUpRight className="size-4 text-muted-foreground group-hover:text-[#0a66c2] transition-colors shrink-0 rtl:-scale-x-100" />
               </a>
             </div>
 
             {/* Availability Notice */}
-            <div className="p-4 rounded-2xl border border-emerald-500/20 bg-emerald-500/5 text-xs text-emerald-700 dark:text-emerald-300 flex items-center gap-3">
+            <div className="p-3.5 rounded-2xl border border-emerald-500/20 bg-emerald-500/5 text-xs text-emerald-700 dark:text-emerald-300 flex items-center gap-3 text-start">
               <span className="relative flex size-2 shrink-0">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                <span className="animate-ping motion-reduce:animate-none absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
                 <span className="relative inline-flex rounded-full size-2 bg-emerald-500" />
               </span>
               <span>
-                Available for worldwide remote contracts and full-time Junior engineering opportunities.
+                Available for worldwide remote contracts and full-time Junior
+                engineering opportunities.
               </span>
             </div>
-          </motion.div>
+          </m.div>
 
-          {/* Right Column: Interactive Form */}
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="lg:col-span-7 rounded-3xl border border-border/80 bg-card/60 backdrop-blur-md p-6 sm:p-8 shadow-xl"
+          {/* Interactive Contact Form */}
+          <m.div
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.5, delay: 0.08, ease: "easeOut" }}
+            className="lg:col-span-7 min-w-0 rounded-3xl border border-border/80 bg-card/65 backdrop-blur-md p-5 sm:p-7 shadow-xl"
           >
             {isSubmitted ? (
               <div className="py-12 flex flex-col items-center justify-center text-center space-y-4">
@@ -282,9 +290,8 @@ export function ContactSection() {
                 </Button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-5 text-start">
-                {/* Name */}
-                <div className="space-y-2">
+              <form onSubmit={handleSubmit} className="space-y-4 text-start">
+                <div className="space-y-1.5">
                   <label
                     htmlFor="name"
                     className="text-xs font-semibold text-foreground uppercase tracking-wider"
@@ -302,8 +309,7 @@ export function ContactSection() {
                   />
                 </div>
 
-                {/* Email */}
-                <div className="space-y-2">
+                <div className="space-y-1.5">
                   <label
                     htmlFor="email"
                     className="text-xs font-semibold text-foreground uppercase tracking-wider"
@@ -322,8 +328,7 @@ export function ContactSection() {
                   />
                 </div>
 
-                {/* Message */}
-                <div className="space-y-2">
+                <div className="space-y-1.5">
                   <label
                     htmlFor="message"
                     className="text-xs font-semibold text-foreground uppercase tracking-wider"
@@ -342,19 +347,18 @@ export function ContactSection() {
                   />
                 </div>
 
-                {/* Submit Button */}
-                <motion.div
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                  transition={{ type: "spring", stiffness: 400, damping: 17 }}
-                  className="w-full"
+                <m.div
+                  whileHover={shouldReduceMotion ? undefined : { scale: 1.015 }}
+                  whileTap={shouldReduceMotion ? undefined : { scale: 0.985 }}
+                  transition={{ type: "spring", stiffness: 420, damping: 20 }}
+                  className="w-full pt-1"
                 >
                   <Button
                     type="submit"
                     size="lg"
                     variant="glow"
                     disabled={isSubmitting}
-                    className="w-full h-12 rounded-xl font-semibold gap-2 shadow-lg shadow-sky-500/25 hover:shadow-xl hover:shadow-sky-500/40"
+                    className="w-full h-11 sm:h-12 rounded-xl font-semibold gap-2 shadow-lg shadow-sky-500/25 hover:shadow-xl hover:shadow-sky-500/40"
                   >
                     {isSubmitting ? (
                       <span>{t("contact.sending")}</span>
@@ -365,10 +369,10 @@ export function ContactSection() {
                       </>
                     )}
                   </Button>
-                </motion.div>
+                </m.div>
               </form>
             )}
-          </motion.div>
+          </m.div>
         </div>
       </div>
     </section>
