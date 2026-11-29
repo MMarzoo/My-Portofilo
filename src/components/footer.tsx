@@ -26,10 +26,16 @@ export function Footer() {
         <div className="flex flex-col md:flex-row items-center justify-between gap-6">
           {/* Editorial Colophon Monogram */}
           <div className="flex items-baseline gap-2.5">
-            <span className="font-display text-xl font-bold tracking-tight text-foreground">
+            <span
+              dir="ltr"
+              className="font-display text-xl font-bold tracking-tight text-foreground"
+            >
               MM<span className="text-primary">.</span>
             </span>
-            <span className="font-mono text-xs uppercase tracking-[0.12em] text-muted-foreground">
+            <span
+              dir="ltr"
+              className="font-mono text-xs uppercase tracking-[0.12em] text-muted-foreground"
+            >
               Mohamed Marzouk
             </span>
           </div>

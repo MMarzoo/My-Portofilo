@@ -17,7 +17,7 @@ export function LanguageToggle() {
       aria-label="Toggle language"
     >
       <Languages className="size-3.5 text-primary shrink-0" />
-      <span>{language === "en" ? "AR" : "EN"}</span>
+      <span dir="ltr">{language === "en" ? "AR" : "EN"}</span>
     </Button>
   );
 }

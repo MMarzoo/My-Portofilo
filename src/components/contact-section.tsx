@@ -133,10 +133,14 @@ export function ContactSection() {
                 <div className="flex items-center gap-3 min-w-0 flex-1">
                   <Mail className="size-4 text-primary shrink-0" />
                   <div className="flex flex-col text-start min-w-0">
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+                    <span
+                      dir="ltr"
+                      className="inline-block w-fit font-mono text-[10px] uppercase tracking-wider text-muted-foreground"
+                    >
                       Email
                     </span>
                     <a
+                      dir="ltr"
                       href={`mailto:${emailAddress}`}
                       className="text-sm font-medium text-foreground hover:text-primary transition-colors truncate"
                     >
@@ -217,10 +221,16 @@ export function ContactSection() {
                 <div className="flex items-center gap-3 min-w-0">
                   <GithubIcon className="size-4 text-foreground group-hover:text-primary transition-colors shrink-0" />
                   <div className="flex flex-col text-start min-w-0">
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+                    <span
+                      dir="ltr"
+                      className="inline-block w-fit font-mono text-[10px] uppercase tracking-wider text-muted-foreground"
+                    >
                       GitHub
                     </span>
-                    <span className="text-sm font-medium text-foreground group-hover:text-primary transition-colors truncate">
+                    <span
+                      dir="ltr"
+                      className="text-sm font-medium text-foreground group-hover:text-primary transition-colors truncate"
+                    >
                       github.com/MMarzoo
                     </span>
                   </div>
@@ -238,10 +248,16 @@ export function ContactSection() {
                 <div className="flex items-center gap-3 min-w-0">
                   <LinkedinIcon className="size-4 text-foreground group-hover:text-primary transition-colors shrink-0" />
                   <div className="flex flex-col text-start min-w-0">
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+                    <span
+                      dir="ltr"
+                      className="inline-block w-fit font-mono text-[10px] uppercase tracking-wider text-muted-foreground"
+                    >
                       LinkedIn
                     </span>
-                    <span className="text-sm font-medium text-foreground group-hover:text-primary transition-colors truncate">
+                    <span
+                      dir="ltr"
+                      className="text-sm font-medium text-foreground group-hover:text-primary transition-colors truncate"
+                    >
                       linkedin.com/in/mohamed-marzoukk
                     </span>
                   </div>

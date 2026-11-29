@@ -27,6 +27,7 @@
     system-ui, -apple-system, sans-serif;
   --font-active-sans: var(--font-geist-sans), system-ui, -apple-system,
     sans-serif;
+  --font-active-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
 .dark {
@@ -56,6 +57,10 @@
     var(--font-geist-sans), system-ui, sans-serif;
   --font-active-sans: var(--font-ibm-plex-arabic), var(--font-geist-sans),
     system-ui, -apple-system, sans-serif;
+  --font-active-mono: var(--font-ibm-plex-arabic), var(--font-geist-mono),
+    ui-monospace, monospace;
+  --font-mono: var(--font-ibm-plex-arabic), var(--font-geist-mono),
+    ui-monospace, monospace;
   font-family: var(--font-active-sans);
   line-height: 1.75;
 }
@@ -65,12 +70,26 @@
     system-ui, -apple-system, sans-serif;
   --font-active-sans: var(--font-geist-sans), system-ui, -apple-system,
     sans-serif;
+  --font-active-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
 /* Remove letter-spacing for joined Arabic script without disturbing LTR islands */
 html[lang="ar"] :not([dir="ltr"]):not([dir="ltr"] *),
 [dir="rtl"] :not([dir="ltr"]):not([dir="ltr"] *) {
   letter-spacing: 0;
+}
+
+/* Override mono labels/eyebrows/badges inside Arabic scope so Arabic uses IBM Plex with natural spacing & line height */
+:is(html[lang="ar"], [lang="ar"], [dir="rtl"])
+  .font-mono:not([dir="ltr"]):not([dir="ltr"] *),
+:is(html[lang="ar"], [lang="ar"], [dir="rtl"])
+  .font-mono:not([dir="ltr"]):not([dir="ltr"] *)
+  *:not([dir="ltr"]):not([dir="ltr"] *) {
+  font-family: var(--font-active-mono);
+  letter-spacing: 0;
+  text-transform: none;
+  line-height: 1.65;
 }
 
 @theme inline {
@@ -95,7 +114,7 @@ html[lang="ar"] :not([dir="ltr"]):not([dir="ltr"] *),
   --color-ring: var(--ring);
   --font-display: var(--font-active-display);
   --font-sans: var(--font-active-sans);
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-mono: var(--font-active-mono);
 }
 
 @media (prefers-reduced-motion: no-preference) {

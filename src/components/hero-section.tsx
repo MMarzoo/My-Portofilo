@@ -122,7 +122,7 @@ export function HeroSection() {
           >
             <div className="flex flex-wrap items-center gap-4 mb-5">
               <span className="font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
-                00 / {t("hero.roleBadge")}
+                <span dir="ltr">00</span> / {t("hero.roleBadge")}
               </span>
               <span aria-hidden="true" className="text-border">
                 —
@@ -227,7 +227,7 @@ export function HeroSection() {
 
               <figcaption className="pt-2.5 pb-0.5 px-1 flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
                 <span className="truncate">{t("hero.figCaption")}</span>
-                <span className="text-primary font-semibold shrink-0">
+                <span dir="ltr" className="text-primary font-semibold shrink-0">
                   PORTRAIT
                 </span>
               </figcaption>

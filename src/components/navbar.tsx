@@ -57,10 +57,16 @@ export function Navbar() {
             href="#hero"
             className="group flex items-baseline gap-2.5 min-w-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
-            <span className="font-display text-xl sm:text-2xl font-bold tracking-tight text-foreground leading-none">
+            <span
+              dir="ltr"
+              className="font-display text-xl sm:text-2xl font-bold tracking-tight text-foreground leading-none"
+            >
               MM<span className="text-primary">.</span>
             </span>
-            <span className="hidden min-[380px]:inline font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground group-hover:text-foreground transition-colors truncate">
+            <span
+              dir="ltr"
+              className="hidden min-[380px]:inline font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground group-hover:text-foreground transition-colors truncate"
+            >
               Mohamed Marzouk
             </span>
           </Link>

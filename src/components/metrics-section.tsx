@@ -173,7 +173,10 @@ export function MetricsSection() {
                   className="py-7 sm:py-8 border-b border-border grid grid-cols-1 sm:grid-cols-12 gap-4 sm:gap-6 items-baseline text-start group"
                 >
                   <div className="sm:col-span-4 min-w-0">
-                    <span className="block font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground mb-1">
+                    <span
+                      dir="ltr"
+                      className="inline-block font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground mb-1"
+                    >
                       {metric.index}
                     </span>
                     <div className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-primary">
@@ -192,7 +195,10 @@ export function MetricsSection() {
                     <p className="text-sm text-muted-foreground leading-relaxed rtl:leading-[1.75] mb-3">
                       {metric.desc}
                     </p>
-                    <span className="inline-block font-mono text-[11px] uppercase tracking-[0.12em] text-muted-foreground border-b border-primary/40 pb-0.5">
+                    <span
+                      dir="ltr"
+                      className="inline-block font-mono text-[11px] uppercase tracking-[0.12em] text-muted-foreground border-b border-primary/40 pb-0.5"
+                    >
                       {metric.detail}
                     </span>
                   </div>
