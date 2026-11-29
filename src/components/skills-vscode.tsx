@@ -370,8 +370,9 @@ export function SkillsVsCode() {
           <div className="lg:col-span-6 min-w-0">
             <div className="flex items-baseline gap-4 mb-3">
               <m.span
+                dir="ltr"
                 style={shouldReduceMotion ? undefined : { y: chapterNumY }}
-                className="font-display text-6xl sm:text-7xl font-bold leading-none text-primary select-none"
+                className="font-display text-6xl sm:text-7xl font-bold leading-none tracking-[-0.04em] tabular-nums text-primary select-none"
               >
                 02
               </m.span>
@@ -380,13 +381,13 @@ export function SkillsVsCode() {
               </span>
             </div>
 
-            <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold tracking-tight leading-[1.1] text-foreground">
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-[-0.025em] rtl:tracking-normal leading-[1.08] rtl:leading-[1.32] text-foreground">
               {t("skills.title")}
             </h2>
           </div>
 
           <div className="lg:col-span-6 min-w-0">
-            <p className="text-sm sm:text-base text-muted-foreground leading-relaxed max-w-xl">
+            <p className="text-sm sm:text-base text-muted-foreground leading-relaxed rtl:leading-[1.75] max-w-xl">
               {t("skills.subtitle")}
             </p>
           </div>
@@ -426,7 +427,7 @@ export function SkillsVsCode() {
                       <span
                         className={
                           idx % 2 === 0
-                            ? "font-display italic text-lg sm:text-xl text-foreground"
+                            ? "font-display font-semibold tracking-[-0.015em] text-base sm:text-lg text-foreground"
                             : "font-mono text-xs sm:text-sm uppercase tracking-[0.14em] text-muted-foreground"
                         }
                       >

@@ -55,7 +55,7 @@ function NumberTicker({
     <span
       ref={containerRef}
       dir="ltr"
-      className="inline-block font-display tabular-nums"
+      className="inline-block font-display font-bold tracking-[-0.03em] tabular-nums"
     >
       {prefix}
       <span ref={numberRef}>{value}</span>
@@ -120,8 +120,9 @@ export function MetricsSection() {
           <div className="lg:col-span-5 lg:sticky lg:top-24 min-w-0 text-start">
             <div className="flex items-baseline gap-4 mb-4">
               <m.span
+                dir="ltr"
                 style={shouldReduceMotion ? undefined : { y: chapterNumY }}
-                className="font-display text-6xl sm:text-7xl font-bold leading-none text-primary select-none"
+                className="font-display text-6xl sm:text-7xl font-bold leading-none tracking-[-0.04em] tabular-nums text-primary select-none"
               >
                 01
               </m.span>
@@ -130,15 +131,15 @@ export function MetricsSection() {
               </span>
             </div>
 
-            <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold tracking-tight leading-[1.1] text-foreground mb-4">
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-[-0.025em] rtl:tracking-normal leading-[1.08] rtl:leading-[1.32] text-foreground mb-4">
               {t("metrics.title")}
             </h2>
 
-            <p className="text-sm sm:text-base text-muted-foreground leading-relaxed mb-5">
+            <p className="text-sm sm:text-base text-muted-foreground leading-relaxed rtl:leading-[1.75] mb-5">
               {t("metrics.subtitle")}
             </p>
 
-            <p className="pt-4 border-t border-border text-xs sm:text-sm text-foreground/85 leading-relaxed">
+            <p className="pt-4 border-t border-border text-xs sm:text-sm text-foreground/85 leading-relaxed rtl:leading-[1.75]">
               {t("metrics.editorialBio")}
             </p>
           </div>
@@ -185,10 +186,10 @@ export function MetricsSection() {
                   </div>
 
                   <div className="sm:col-span-8 min-w-0">
-                    <h3 className="font-display text-xl sm:text-2xl font-semibold text-foreground mb-2 group-hover:text-primary transition-colors">
+                    <h3 className="font-display text-xl sm:text-2xl font-semibold tracking-[-0.015em] rtl:tracking-normal text-foreground mb-2 group-hover:text-primary transition-colors">
                       {metric.title}
                     </h3>
-                    <p className="text-sm text-muted-foreground leading-relaxed mb-3">
+                    <p className="text-sm text-muted-foreground leading-relaxed rtl:leading-[1.75] mb-3">
                       {metric.desc}
                     </p>
                     <span className="inline-block font-mono text-[11px] uppercase tracking-[0.12em] text-muted-foreground border-b border-primary/40 pb-0.5">

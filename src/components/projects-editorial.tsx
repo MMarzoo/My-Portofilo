@@ -109,8 +109,9 @@ export function ProjectsEditorial() {
           <div className="lg:col-span-6 min-w-0">
             <div className="flex items-baseline gap-4 mb-3">
               <m.span
+                dir="ltr"
                 style={shouldReduceMotion ? undefined : { y: chapterNumY }}
-                className="font-display text-6xl sm:text-7xl font-bold leading-none text-primary select-none"
+                className="font-display text-6xl sm:text-7xl font-bold leading-none tracking-[-0.04em] tabular-nums text-primary select-none"
               >
                 03
               </m.span>
@@ -119,13 +120,13 @@ export function ProjectsEditorial() {
               </span>
             </div>
 
-            <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold tracking-tight leading-[1.1] text-foreground">
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-[-0.025em] rtl:tracking-normal leading-[1.08] rtl:leading-[1.32] text-foreground">
               {t("projects.title")}
             </h2>
           </div>
 
           <div className="lg:col-span-6 min-w-0">
-            <p className="text-sm sm:text-base text-muted-foreground leading-relaxed max-w-xl">
+            <p className="text-sm sm:text-base text-muted-foreground leading-relaxed rtl:leading-[1.75] max-w-xl">
               {t("projects.subtitle")}
             </p>
           </div>
@@ -150,7 +151,10 @@ export function ProjectsEditorial() {
               <div>
                 {/* Top Row: Display Index + Sliding Arrow Accent */}
                 <div className="flex items-center justify-between gap-3 pb-4 mb-5 border-b border-border">
-                  <span className="font-display text-4xl sm:text-5xl font-bold leading-none text-primary">
+                  <span
+                    dir="ltr"
+                    className="font-display text-4xl sm:text-5xl font-bold leading-none tracking-[-0.04em] tabular-nums text-primary"
+                  >
                     {project.index}
                   </span>
 
@@ -161,16 +165,16 @@ export function ProjectsEditorial() {
                 </div>
 
                 {/* Project Name & Concise Subtitle */}
-                <h3 className="font-display text-2xl sm:text-[1.65rem] font-semibold tracking-tight text-foreground group-hover:text-primary transition-colors mb-1.5">
+                <h3 className="font-display text-2xl sm:text-[1.65rem] font-semibold tracking-[-0.02em] rtl:tracking-normal leading-tight rtl:leading-[1.38] text-foreground group-hover:text-primary transition-colors mb-1.5">
                   {t(project.titleKey)}
                 </h3>
 
-                <p className="font-mono text-[11px] uppercase tracking-[0.11em] text-muted-foreground mb-4">
+                <p className="font-mono text-[11px] uppercase tracking-[0.11em] text-muted-foreground mb-4 rtl:leading-relaxed">
                   {t(project.subtitleKey)}
                 </p>
 
                 {/* Qualitative Summary */}
-                <p className="text-sm text-foreground/85 leading-relaxed mb-6">
+                <p className="text-sm text-foreground/85 leading-relaxed rtl:leading-[1.75] mb-6">
                   {t(project.descKey)}
                 </p>
               </div>

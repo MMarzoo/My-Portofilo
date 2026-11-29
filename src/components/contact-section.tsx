@@ -84,8 +84,9 @@ export function ContactSection() {
           <div className="lg:col-span-6 min-w-0">
             <div className="flex items-baseline gap-4 mb-3">
               <m.span
+                dir="ltr"
                 style={shouldReduceMotion ? undefined : { y: chapterNumY }}
-                className="font-display text-6xl sm:text-7xl font-bold leading-none text-primary select-none"
+                className="font-display text-6xl sm:text-7xl font-bold leading-none tracking-[-0.04em] tabular-nums text-primary select-none"
               >
                 04
               </m.span>
@@ -94,13 +95,13 @@ export function ContactSection() {
               </span>
             </div>
 
-            <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold tracking-tight leading-[1.1] text-foreground">
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-[-0.025em] rtl:tracking-normal leading-[1.08] rtl:leading-[1.32] text-foreground">
               {t("contact.title")}
             </h2>
           </div>
 
           <div className="lg:col-span-6 min-w-0">
-            <p className="text-sm sm:text-base text-muted-foreground leading-relaxed max-w-xl">
+            <p className="text-sm sm:text-base text-muted-foreground leading-relaxed rtl:leading-[1.75] max-w-xl">
               {t("contact.subtitle")}
             </p>
           </div>

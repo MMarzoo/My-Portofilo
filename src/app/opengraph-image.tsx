@@ -12,12 +12,15 @@ export const contentType = "image/png";
 const geistRegular = readFile(
   join(process.cwd(), "src/app/fonts/Geist-Regular.ttf")
 );
-const geistBold = readFile(
-  join(process.cwd(), "src/app/fonts/Geist-Bold.ttf")
+const spaceGroteskBold = readFile(
+  join(process.cwd(), "src/app/fonts/space-grotesk-latin-700-normal.woff")
 );
 
 export default async function Image() {
-  const [regularData, boldData] = await Promise.all([geistRegular, geistBold]);
+  const [regularData, displayBoldData] = await Promise.all([
+    geistRegular,
+    spaceGroteskBold,
+  ]);
 
   return new ImageResponse(
     (
@@ -61,6 +64,7 @@ export default async function Image() {
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
+                fontFamily: "Space Grotesk",
                 fontSize: "20px",
                 fontWeight: 700,
                 color: "#F2EFE9",
@@ -77,6 +81,7 @@ export default async function Image() {
             >
               <span
                 style={{
+                  fontFamily: "Space Grotesk",
                   fontSize: "22px",
                   fontWeight: 700,
                   color: "#F2EFE9",
@@ -91,7 +96,7 @@ export default async function Image() {
                   color: "#A8A29E",
                 }}
               >
-                EDITION 2026 / CAIRO, EGYPT
+                FRONTEND ENGINEER / CAIRO, EGYPT
               </span>
             </div>
           </div>
@@ -121,7 +126,7 @@ export default async function Image() {
           </div>
         </div>
 
-        {/* Center Editorial Headline */}
+        {/* Center Display Headline */}
         <div
           style={{
             display: "flex",
@@ -143,9 +148,11 @@ export default async function Image() {
 
           <h1
             style={{
+              fontFamily: "Space Grotesk",
               fontSize: "58px",
               fontWeight: 700,
-              lineHeight: 1.08,
+              lineHeight: 1.06,
+              letterSpacing: "-0.03em",
               margin: 0,
               color: "#F2EFE9",
             }}
@@ -211,8 +218,8 @@ export default async function Image() {
           weight: 400,
         },
         {
-          name: "Geist",
-          data: boldData,
+          name: "Space Grotesk",
+          data: displayBoldData,
           style: "normal",
           weight: 700,
         },

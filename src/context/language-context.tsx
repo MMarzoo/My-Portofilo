@@ -376,7 +376,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
 
   return (
     <LanguageContext.Provider value={contextValue}>
-      <div dir={direction} className="min-h-screen w-full">
+      <div dir={direction} lang={language} className="min-h-screen w-full">
         {children}
       </div>
     </LanguageContext.Provider>

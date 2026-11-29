@@ -5,21 +5,27 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { LanguageProvider } from "@/context/language-context";
 import { MotionProvider } from "@/components/motion-provider";
 
-const frauncesDisplay = localFont({
+const spaceGrotesk = localFont({
   src: [
     {
-      path: "./fonts/Fraunces-Variable.woff2",
-      weight: "100 900",
+      path: "./fonts/space-grotesk-latin-500-normal.woff2",
+      weight: "500",
       style: "normal",
     },
     {
-      path: "./fonts/Fraunces-ItalicVariable.woff2",
-      weight: "100 900",
-      style: "italic",
+      path: "./fonts/space-grotesk-latin-600-normal.woff2",
+      weight: "600",
+      style: "normal",
+    },
+    {
+      path: "./fonts/space-grotesk-latin-700-normal.woff2",
+      weight: "700",
+      style: "normal",
     },
   ],
-  variable: "--font-fraunces",
+  variable: "--font-space-grotesk",
   display: "swap",
+  preload: true,
 });
 
 const geistSans = localFont({
@@ -27,6 +33,7 @@ const geistSans = localFont({
   variable: "--font-geist-sans",
   weight: "100 900",
   display: "swap",
+  preload: true,
 });
 
 const geistMono = localFont({
@@ -34,6 +41,31 @@ const geistMono = localFont({
   variable: "--font-geist-mono",
   weight: "100 900",
   display: "swap",
+  preload: false,
+  adjustFontFallback: false,
+});
+
+const ibmPlexArabic = localFont({
+  src: [
+    {
+      path: "./fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "./fonts/ibm-plex-sans-arabic-arabic-500-normal.woff2",
+      weight: "500",
+      style: "normal",
+    },
+    {
+      path: "./fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2",
+      weight: "700",
+      style: "normal",
+    },
+  ],
+  variable: "--font-ibm-plex-arabic",
+  display: "swap",
+  preload: false,
   adjustFontFallback: false,
 });
 
@@ -106,7 +138,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${frauncesDisplay.variable} ${geistSans.variable} ${geistMono.variable}`}
+      className={`${spaceGrotesk.variable} ${geistSans.variable} ${geistMono.variable} ${ibmPlexArabic.variable}`}
     >
       <body className="antialiased min-h-screen bg-background text-foreground flex flex-col">
         <ThemeProvider

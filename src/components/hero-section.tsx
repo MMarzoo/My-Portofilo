@@ -74,7 +74,7 @@ function RoleRotator() {
       <span aria-hidden="true" className="font-bold">
         [
       </span>
-      <span className="min-w-[14ch] tabular-nums">{displayText}</span>
+      <span className="min-w-0 sm:min-w-[14ch] tabular-nums">{displayText}</span>
       <span aria-hidden="true" className="font-bold">
         ]
       </span>
@@ -130,13 +130,13 @@ export function HeroSection() {
               <RoleRotator key={language} />
             </div>
 
-            {/* Oversized Editorial Display Headline */}
-            <h1 className="font-display font-semibold text-[clamp(2.1rem,5.2vw,4.45rem)] leading-[1.03] tracking-[-0.025em] text-foreground mb-5 sm:mb-6">
+            {/* Oversized Display Headline */}
+            <h1 className="font-display font-bold text-[clamp(2.15rem,5.1vw,4.35rem)] leading-[1.03] rtl:leading-[1.32] tracking-[-0.03em] rtl:tracking-normal text-foreground mb-5 sm:mb-6">
               {t("hero.headline")}
             </h1>
 
             {/* Editorial Deck Subheadline */}
-            <p className="text-base sm:text-lg lg:text-xl text-muted-foreground leading-relaxed max-w-2xl mb-7 sm:mb-8">
+            <p className="text-base sm:text-lg lg:text-xl text-muted-foreground leading-relaxed rtl:leading-[1.75] max-w-2xl mb-7 sm:mb-8">
               {t("hero.subheadline")}
             </p>
 
