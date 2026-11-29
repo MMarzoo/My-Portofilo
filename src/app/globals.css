@@ -3,48 +3,48 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #ffffff;
-  --foreground: #09090b;
-  --card: #ffffff;
-  --card-foreground: #09090b;
-  --popover: #ffffff;
-  --popover-foreground: #09090b;
-  --primary: #0284c7;
-  --primary-foreground: #ffffff;
-  --secondary: #f4f4f5;
-  --secondary-foreground: #18181b;
-  --muted: #f4f4f5;
-  --muted-foreground: #71717a;
-  --accent: #f0fdf4;
-  --accent-foreground: #15803d;
-  --destructive: #ef4444;
-  --destructive-foreground: #fafafa;
-  --border: #e4e4e7;
-  --input: #e4e4e7;
-  --ring: #0284c7;
-  --radius: 0.75rem;
+  --background: #f6f4ef;
+  --foreground: #171614;
+  --card: #edeae1;
+  --card-foreground: #171614;
+  --popover: #f6f4ef;
+  --popover-foreground: #171614;
+  --primary: #c81e2b;
+  --primary-foreground: #faf8f5;
+  --secondary: #e6e1d6;
+  --secondary-foreground: #171614;
+  --muted: #e6e1d6;
+  --muted-foreground: #57534e;
+  --accent: #eae6dc;
+  --accent-foreground: #171614;
+  --destructive: #b91c1c;
+  --destructive-foreground: #faf8f5;
+  --border: #d6d0c4;
+  --input: #d6d0c4;
+  --ring: #c81e2b;
+  --radius: 0.125rem;
 }
 
 .dark {
-  --background: #09090b;
-  --foreground: #fafafa;
-  --card: #111116;
-  --card-foreground: #fafafa;
-  --popover: #111116;
-  --popover-foreground: #fafafa;
-  --primary: #38bdf8;
-  --primary-foreground: #09090b;
-  --secondary: #18181b;
-  --secondary-foreground: #fafafa;
-  --muted: #18181b;
-  --muted-foreground: #a1a1aa;
-  --accent: #052e16;
-  --accent-foreground: #4ade80;
-  --destructive: #7f1d1d;
-  --destructive-foreground: #fafafa;
-  --border: #27272a;
-  --input: #27272a;
-  --ring: #38bdf8;
+  --background: #141413;
+  --foreground: #f2efe9;
+  --card: #1c1b19;
+  --card-foreground: #f2efe9;
+  --popover: #1c1b19;
+  --popover-foreground: #f2efe9;
+  --primary: #f0525b;
+  --primary-foreground: #141413;
+  --secondary: #24221f;
+  --secondary-foreground: #f2efe9;
+  --muted: #24221f;
+  --muted-foreground: #a8a29e;
+  --accent: #24221f;
+  --accent-foreground: #f2efe9;
+  --destructive: #ef4444;
+  --destructive-foreground: #faf8f5;
+  --border: #2c2a27;
+  --input: #2c2a27;
+  --ring: #f0525b;
 }
 
 @theme inline {
@@ -67,6 +67,7 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
   --font-sans: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
@@ -85,7 +86,12 @@ body {
 }
 
 section[id] {
-  scroll-margin-top: 4.5rem;
+  scroll-margin-top: 5rem;
+}
+
+::selection {
+  background-color: color-mix(in srgb, var(--primary) 18%, transparent);
+  color: var(--primary);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -94,41 +100,15 @@ section[id] {
   }
 }
 
-/* Custom scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 7px;
 }
 ::-webkit-scrollbar-track {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(160, 160, 160, 0.25);
-  border-radius: 4px;
+  background: color-mix(in srgb, var(--muted-foreground) 30%, transparent);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(160, 160, 160, 0.45);
-}
-
-/* Glassmorphism helpers */
-.glass-panel {
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(228, 228, 231, 0.8);
-}
-
-.dark .glass-panel {
-  background: rgba(17, 17, 22, 0.7);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(39, 39, 42, 0.8);
-}
-
-/* Glow effects */
-.glow-primary {
-  box-shadow: 0 0 35px -5px rgba(56, 189, 248, 0.25);
-}
-
-.dark .glow-primary {
-  box-shadow: 0 0 45px -5px rgba(56, 189, 248, 0.35);
+  background: var(--primary);
 }

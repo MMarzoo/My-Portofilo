@@ -5,6 +5,23 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { LanguageProvider } from "@/context/language-context";
 import { MotionProvider } from "@/components/motion-provider";
 
+const frauncesDisplay = localFont({
+  src: [
+    {
+      path: "./fonts/Fraunces-Variable.woff2",
+      weight: "100 900",
+      style: "normal",
+    },
+    {
+      path: "./fonts/Fraunces-ItalicVariable.woff2",
+      weight: "100 900",
+      style: "italic",
+    },
+  ],
+  variable: "--font-fraunces",
+  display: "swap",
+});
+
 const geistSans = localFont({
   src: "./fonts/Geist-Variable.woff2",
   variable: "--font-geist-sans",
@@ -27,14 +44,14 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#09090b" },
+    { media: "(prefers-color-scheme: light)", color: "#F6F4EF" },
+    { media: "(prefers-color-scheme: dark)", color: "#141413" },
   ],
 };
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Mohamed Marzouk | Junior Frontend Engineer",
+  title: "Mohamed Marzouk | Frontend Engineer — Editorial Portfolio",
   description:
     "Frontend Engineer crafting Real-Time, Scalable, and High-Performance Web Applications with React, Next.js, and WebSockets.",
   keywords: [
@@ -63,14 +80,14 @@ export const metadata: Metadata = {
     locale: "en_US",
     alternateLocale: ["ar_EG"],
     url: "/",
-    title: "Mohamed Marzouk | Junior Frontend Engineer",
+    title: "Mohamed Marzouk | Frontend Engineer",
     description:
       "Crafting Real-Time, Scalable, and High-Performance Web Applications with React, Next.js, and WebSockets.",
     siteName: "Mohamed Marzouk Portfolio",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Mohamed Marzouk | Junior Frontend Engineer",
+    title: "Mohamed Marzouk | Frontend Engineer",
     description:
       "Crafting Real-Time, Scalable, and High-Performance Web Applications with React, Next.js, and WebSockets.",
     creator: "@MMarzoo",
@@ -89,7 +106,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable}`}
+      className={`${frauncesDisplay.variable} ${geistSans.variable} ${geistMono.variable}`}
     >
       <body className="antialiased min-h-screen bg-background text-foreground flex flex-col">
         <ThemeProvider

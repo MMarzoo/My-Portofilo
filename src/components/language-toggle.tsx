@@ -13,11 +13,11 @@ export function LanguageToggle() {
       variant="outline"
       size="sm"
       onClick={toggleLanguage}
-      className="h-9 px-3 rounded-full border-border/80 bg-background/50 hover:bg-accent/20 gap-1.5 font-medium text-xs"
+      className="h-9 px-3 border-border bg-transparent hover:border-primary hover:text-primary gap-1.5 font-mono text-xs uppercase tracking-wider"
       aria-label="Toggle language"
     >
-      <Languages className="size-3.5 text-primary" />
-      <span>{language === "en" ? "العربية" : "EN"}</span>
+      <Languages className="size-3.5 text-primary shrink-0" />
+      <span>{language === "en" ? "AR" : "EN"}</span>
     </Button>
   );
 }

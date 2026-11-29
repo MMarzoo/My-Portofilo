@@ -15,6 +15,7 @@ import { useI18n } from "@/context/language-context";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { LanguageToggle } from "@/components/language-toggle";
 import { Button } from "@/components/ui/button";
+import { Magnetic } from "@/components/magnetic";
 
 export function Navbar() {
   const { t } = useI18n();
@@ -30,12 +31,12 @@ export function Navbar() {
   });
 
   useMotionValueEvent(scrollY, "change", (latest) => {
-    const nextScrolled = latest > 20;
+    const nextScrolled = latest > 16;
     setScrolled((prev) => (prev === nextScrolled ? prev : nextScrolled));
   });
 
   const navLinks = [
-    { href: "#metrics", label: t("nav.metrics") },
+    { href: "#about", label: t("nav.about") },
     { href: "#skills", label: t("nav.skills") },
     { href: "#projects", label: t("nav.projects") },
     { href: "#contact", label: t("nav.contact") },
@@ -43,145 +44,121 @@ export function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-50 w-full transition-colors duration-200 ${
+      className={`sticky top-0 z-50 w-full transition-colors duration-200 border-b ${
         scrolled
-          ? "bg-background/85 backdrop-blur-lg border-b border-border/60 shadow-sm"
-          : "bg-transparent border-b border-transparent"
+          ? "bg-background border-border"
+          : "bg-background/95 border-border/60"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-2">
-        {/* Start: Logo MM */}
-        <Link
-          href="#hero"
-          className="group flex items-center gap-2.5 min-w-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-xl"
-        >
-          <div className="relative shrink-0 flex items-center justify-center size-9 sm:size-10 rounded-xl bg-gradient-to-br from-sky-500 via-sky-600 to-indigo-600 text-white font-mono font-bold text-base sm:text-lg shadow-md shadow-sky-500/20 group-hover:scale-105 transition-transform duration-200 motion-reduce:transition-none motion-reduce:transform-none">
-            <span>MM</span>
-            <span className="absolute -bottom-0.5 -end-0.5 size-2.5 bg-emerald-400 rounded-full border-2 border-background" />
-          </div>
-          <div className="flex flex-col text-start min-w-0">
-            <span className="font-semibold text-xs sm:text-sm tracking-tight text-foreground group-hover:text-primary transition-colors truncate">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-3">
+        {/* Masthead Monogram */}
+        <Magnetic strength={0.18}>
+          <Link
+            href="#hero"
+            className="group flex items-baseline gap-2.5 min-w-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            <span className="font-display text-xl sm:text-2xl font-bold tracking-tight text-foreground leading-none">
+              MM<span className="text-primary">.</span>
+            </span>
+            <span className="hidden min-[380px]:inline font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground group-hover:text-foreground transition-colors truncate">
               Mohamed Marzouk
             </span>
-            <span className="hidden min-[360px]:block text-[10px] sm:text-[11px] text-muted-foreground font-mono leading-none truncate">
-              Frontend Engineer
-            </span>
-          </div>
-        </Link>
+          </Link>
+        </Magnetic>
 
-        {/* Center: Desktop Navigation Links */}
+        {/* Desktop Editorial Chapter Index */}
         <nav
-          aria-label="Primary navigation"
-          className="hidden md:flex items-center gap-1 lg:gap-1.5 px-2.5 py-1 rounded-full border border-border/60 bg-background/60 backdrop-blur-md shadow-xs"
+          aria-label="Chapter navigation"
+          className="hidden md:flex items-center gap-6 lg:gap-8"
         >
           {navLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className="px-3 py-1.5 text-xs lg:text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-accent/15 rounded-full transition-colors duration-150"
+              className="group relative py-1 font-mono text-xs uppercase tracking-[0.12em] text-muted-foreground hover:text-foreground transition-colors"
             >
-              {link.label}
+              <span>{link.label}</span>
+              <span className="absolute bottom-0 inset-x-0 h-[1.5px] bg-primary scale-x-0 group-hover:scale-x-100 origin-left rtl:origin-right transition-transform duration-200 motion-reduce:transition-none" />
             </Link>
           ))}
         </nav>
 
-        {/* End (Desktop): Available for Work + Language + Theme */}
+        {/* Desktop Controls */}
         <div className="hidden md:flex items-center gap-2.5 shrink-0">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20 shadow-xs">
-            <span className="relative flex size-2">
-              <span className="animate-ping motion-reduce:animate-none absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex rounded-full size-2 bg-emerald-500" />
+          <div className="inline-flex items-center gap-2 px-2.5 py-1 border border-border font-mono text-[10px] uppercase tracking-[0.14em] text-foreground">
+            <span className="relative flex size-1.5">
+              <span className="animate-ping motion-reduce:animate-none absolute inline-flex h-full w-full rounded-full bg-primary opacity-75" />
+              <span className="relative inline-flex rounded-full size-1.5 bg-primary" />
             </span>
             <span>{t("nav.available")}</span>
           </div>
-
-          <div className="h-4 w-px bg-border/60" />
 
           <LanguageToggle />
           <ThemeToggle />
         </div>
 
-        {/* End (Mobile): Status dot + Theme + Menu */}
+        {/* Mobile Controls */}
         <div className="flex md:hidden items-center gap-1.5 shrink-0">
-          <div
-            className="flex items-center justify-center size-8 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-600"
-            title={t("nav.available")}
-          >
-            <span className="relative flex size-2">
-              <span className="animate-ping motion-reduce:animate-none absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex rounded-full size-2 bg-emerald-500" />
-            </span>
-          </div>
-
           <ThemeToggle />
 
           <Button
             variant="outline"
             size="icon"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="size-9 rounded-xl border-border/80 bg-background/50"
+            className="size-9 border-border bg-transparent"
             aria-label="Toggle menu"
             aria-expanded={mobileMenuOpen}
           >
             {mobileMenuOpen ? (
-              <X className="size-5 text-foreground" />
+              <X className="size-4 text-foreground" />
             ) : (
-              <Menu className="size-5 text-foreground" />
+              <Menu className="size-4 text-foreground" />
             )}
           </Button>
         </div>
       </div>
 
-      {/* Scroll-progress indicator (GPU scaleX transform only) */}
+      {/* Red Editorial Scroll-Progress Bar (scaleX GPU transform only) */}
       <m.div
         aria-hidden="true"
         style={{
           scaleX: shouldReduceMotion ? scrollYProgress : smoothProgress,
         }}
-        className="absolute bottom-0 inset-x-0 h-[2px] origin-left rtl:origin-right bg-gradient-to-r from-sky-500 via-cyan-400 to-indigo-500 pointer-events-none"
+        className="absolute bottom-0 inset-x-0 h-[2px] origin-left rtl:origin-right bg-primary pointer-events-none"
       />
 
-      {/* Mobile Menu Dropdown (transform + opacity only) */}
+      {/* Mobile Navigation Drawer (strictly transform + opacity) */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <m.div
             initial={
-              shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: -8 }
+              shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: -6 }
             }
             animate={{ opacity: 1, y: 0 }}
             exit={
-              shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -8 }
+              shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -6 }
             }
-            transition={{ duration: 0.18, ease: "easeOut" }}
-            className="md:hidden absolute inset-x-0 top-full border-b border-border/80 bg-background/95 backdrop-blur-xl px-4 py-4 shadow-xl"
+            transition={{ duration: 0.16, ease: "easeOut" }}
+            className="md:hidden absolute inset-x-0 top-full border-b border-border bg-background px-4 py-4 shadow-lg"
           >
-            <div className="flex flex-col space-y-2.5">
-              <div className="flex items-center justify-between px-3 py-2 rounded-xl bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">
-                <span className="text-xs font-medium">{t("nav.available")}</span>
-                <span className="relative flex size-2.5">
-                  <span className="animate-ping motion-reduce:animate-none absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                  <span className="relative inline-flex rounded-full size-2.5 bg-emerald-500" />
-                </span>
-              </div>
+            <div className="flex flex-col space-y-1">
+              {navLinks.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex items-center justify-between py-2.5 px-2 border-b border-border/60 font-mono text-xs uppercase tracking-[0.12em] text-foreground hover:text-primary transition-colors"
+                >
+                  <span>{link.label}</span>
+                  <ArrowUpRight className="size-3.5 text-primary rtl:-scale-x-100" />
+                </Link>
+              ))}
 
-              <div className="flex flex-col space-y-1 pt-1">
-                {navLinks.map((link) => (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="flex items-center justify-between px-3 py-2.5 text-sm font-medium rounded-lg text-foreground hover:bg-accent/20 transition-colors"
-                  >
-                    <span>{link.label}</span>
-                    <ArrowUpRight className="size-4 text-muted-foreground rtl:-scale-x-100" />
-                  </Link>
-                ))}
-              </div>
-
-              <div className="pt-2.5 border-t border-border/60 flex items-center justify-between">
-                <span className="text-xs text-muted-foreground">
-                  Language / اللغة
-                </span>
+              <div className="pt-3 flex items-center justify-between gap-2">
+                <div className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-muted-foreground">
+                  <span className="size-2 rounded-full bg-primary inline-block" />
+                  <span>{t("nav.available")}</span>
+                </div>
                 <LanguageToggle />
               </div>
             </div>

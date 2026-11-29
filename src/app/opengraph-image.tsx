@@ -29,19 +29,20 @@ export default async function Image() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "56px 64px",
-          background: "#09090b",
-          color: "#fafafa",
+          background: "#141413",
+          color: "#F2EFE9",
           fontFamily: "Geist",
-          position: "relative",
         }}
       >
-        {/* Top ambient bar */}
+        {/* Top Masthead Rule */}
         <div
           style={{
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
             width: "100%",
+            paddingBottom: "24px",
+            borderBottom: "1px solid #2C2A27",
           }}
         >
           <div
@@ -53,19 +54,20 @@ export default async function Image() {
           >
             <div
               style={{
-                width: "56px",
-                height: "56px",
-                borderRadius: "14px",
-                background: "linear-gradient(135deg, #0ea5e9 0%, #4f46e5 100%)",
+                width: "48px",
+                height: "48px",
+                border: "1px solid #2C2A27",
+                background: "#1C1B19",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                fontSize: "24px",
+                fontSize: "20px",
                 fontWeight: 700,
-                color: "#ffffff",
+                color: "#F2EFE9",
               }}
             >
-              MM
+              <span>MM</span>
+              <span style={{ color: "#F0525B" }}>.</span>
             </div>
             <div
               style={{
@@ -77,18 +79,19 @@ export default async function Image() {
                 style={{
                   fontSize: "22px",
                   fontWeight: 700,
-                  color: "#fafafa",
+                  color: "#F2EFE9",
                 }}
               >
                 Mohamed Marzouk
               </span>
               <span
                 style={{
-                  fontSize: "15px",
-                  color: "#a1a1aa",
+                  fontSize: "14px",
+                  letterSpacing: "0.08em",
+                  color: "#A8A29E",
                 }}
               >
-                mohamedmarzouk.dev
+                EDITION 2026 / CAIRO, EGYPT
               </span>
             </div>
           </div>
@@ -98,55 +101,53 @@ export default async function Image() {
               display: "flex",
               alignItems: "center",
               gap: "10px",
-              padding: "10px 20px",
-              borderRadius: "999px",
-              background: "rgba(16, 185, 129, 0.12)",
-              border: "1px solid rgba(52, 211, 153, 0.3)",
-              color: "#6ee7b7",
-              fontSize: "16px",
+              padding: "8px 18px",
+              border: "1px solid #F0525B",
+              color: "#F0525B",
+              fontSize: "14px",
               fontWeight: 700,
+              letterSpacing: "0.1em",
             }}
           >
             <div
               style={{
-                width: "10px",
-                height: "10px",
+                width: "8px",
+                height: "8px",
                 borderRadius: "999px",
-                background: "#34d399",
+                background: "#F0525B",
               }}
             />
-            <span>Available for Work</span>
+            <span>OPEN TO WORK — LIVE</span>
           </div>
         </div>
 
-        {/* Center Hero Statement */}
+        {/* Center Editorial Headline */}
         <div
           style={{
             display: "flex",
             flexDirection: "column",
-            gap: "20px",
-            maxWidth: "960px",
+            gap: "18px",
+            maxWidth: "980px",
           }}
         >
           <span
             style={{
-              fontSize: "18px",
+              fontSize: "16px",
               fontWeight: 700,
-              letterSpacing: "0.08em",
-              textTransform: "uppercase",
-              color: "#38bdf8",
+              letterSpacing: "0.14em",
+              color: "#F0525B",
             }}
           >
-            Frontend Engineer • React 19 & Next.js
+            01 — FRONTEND ENGINEER / REACT / NEXT.JS / WEBSOCKETS
           </span>
 
           <h1
             style={{
               fontSize: "58px",
               fontWeight: 700,
-              lineHeight: 1.12,
+              lineHeight: 1.08,
               margin: 0,
-              color: "#ffffff",
+              color: "#F2EFE9",
             }}
           >
             Crafting Real-Time, Scalable & High-Performance Web Apps.
@@ -154,54 +155,48 @@ export default async function Image() {
 
           <p
             style={{
-              fontSize: "24px",
+              fontSize: "22px",
               lineHeight: 1.4,
               margin: 0,
-              color: "#a1a1aa",
+              color: "#A8A29E",
             }}
           >
-            B2B SaaS Telemetry • Collaborative Marketplaces • Full-Stack Commerce
+            Editorial engineering dossiers: TelNova B2B SaaS, Eshare Books & MERN Commerce.
           </p>
         </div>
 
-        {/* Bottom Stack & Projects Strip */}
+        {/* Bottom Index Strip */}
         <div
           style={{
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
             paddingTop: "24px",
-            borderTop: "1px solid #27272a",
+            borderTop: "1px solid #2C2A27",
           }}
         >
-          <div style={{ display: "flex", gap: "12px" }}>
-            {["Next.js", "TypeScript", "Tailwind CSS", "WebSockets"].map(
-              (item) => (
-                <span
-                  key={item}
-                  style={{
-                    padding: "8px 16px",
-                    borderRadius: "10px",
-                    background: "#18181b",
-                    border: "1px solid #27272a",
-                    color: "#e4e4e7",
-                    fontSize: "16px",
-                  }}
-                >
-                  {item}
-                </span>
-              )
-            )}
+          <div style={{ display: "flex", gap: "16px", fontSize: "16px" }}>
+            <span style={{ color: "#F2EFE9", fontWeight: 700 }}>
+              +35% API SPEED
+            </span>
+            <span style={{ color: "#2C2A27" }}>/</span>
+            <span style={{ color: "#F2EFE9", fontWeight: 700 }}>
+              +35% SYNC SPEED
+            </span>
+            <span style={{ color: "#2C2A27" }}>/</span>
+            <span style={{ color: "#F0525B", fontWeight: 700 }}>
+              -20% DROP-OFFS
+            </span>
           </div>
 
           <span
             style={{
-              fontSize: "16px",
-              color: "#38bdf8",
-              fontWeight: 700,
+              fontSize: "15px",
+              letterSpacing: "0.08em",
+              color: "#A8A29E",
             }}
           >
-            TelNova • Eshare Books • MERN E-Commerce
+            MOHAMEDMARZOUK.DEV
           </span>
         </div>
       </div>

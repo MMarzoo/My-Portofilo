@@ -10,10 +10,10 @@ function SectionFallback({
   minHeightClass: string;
 }) {
   return (
-    <section id={id} aria-busy="true" className="py-14 sm:py-16 lg:py-22">
+    <section id={id} aria-busy="true" className="py-16 sm:py-20 lg:py-24 border-b border-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div
-          className={`w-full rounded-3xl border border-border/50 bg-card/30 ${minHeightClass}`}
+          className={`w-full border border-border/50 bg-card/40 ${minHeightClass}`}
         />
       </div>
     </section>
@@ -29,11 +29,14 @@ export const LazySkillsVsCode = dynamic(
   }
 );
 
-export const LazyProjectsBento = dynamic(
-  () => import("@/components/projects-bento").then((mod) => mod.ProjectsBento),
+export const LazyProjectsEditorial = dynamic(
+  () =>
+    import("@/components/projects-editorial").then(
+      (mod) => mod.ProjectsEditorial
+    ),
   {
     loading: () => (
-      <SectionFallback id="projects" minHeightClass="min-h-[760px]" />
+      <SectionFallback id="projects" minHeightClass="min-h-[820px]" />
     ),
   }
 );
@@ -43,7 +46,7 @@ export const LazyContactSection = dynamic(
     import("@/components/contact-section").then((mod) => mod.ContactSection),
   {
     loading: () => (
-      <SectionFallback id="contact" minHeightClass="min-h-[640px]" />
+      <SectionFallback id="contact" minHeightClass="min-h-[580px]" />
     ),
   }
 );

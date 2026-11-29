@@ -8,25 +8,22 @@ import {
   useSpring,
 } from "framer-motion";
 
-const GLOW_HALF_SIZE = 280;
+const CURSOR_GLOW_HALF = 220;
+const CURSOR_RING_HALF = 14;
 
 export function BackgroundGrid() {
   const shouldReduceMotion = useReducedMotion();
-  const [isPointerVisible, setIsPointerVisible] = React.useState(false);
+  const [isVisible, setIsVisible] = React.useState(false);
 
-  const cursorX = useMotionValue(-GLOW_HALF_SIZE);
-  const cursorY = useMotionValue(-GLOW_HALF_SIZE);
+  const rawX = useMotionValue(-CURSOR_GLOW_HALF);
+  const rawY = useMotionValue(-CURSOR_GLOW_HALF);
+  const ringRawX = useMotionValue(-CURSOR_RING_HALF);
+  const ringRawY = useMotionValue(-CURSOR_RING_HALF);
 
-  const smoothX = useSpring(cursorX, {
-    stiffness: 180,
-    damping: 28,
-    mass: 0.4,
-  });
-  const smoothY = useSpring(cursorY, {
-    stiffness: 180,
-    damping: 28,
-    mass: 0.4,
-  });
+  const glowX = useSpring(rawX, { stiffness: 160, damping: 28, mass: 0.45 });
+  const glowY = useSpring(rawY, { stiffness: 160, damping: 28, mass: 0.45 });
+  const ringX = useSpring(ringRawX, { stiffness: 420, damping: 32, mass: 0.25 });
+  const ringY = useSpring(ringRawY, { stiffness: 420, damping: 32, mass: 0.25 });
 
   React.useEffect(() => {
     if (shouldReduceMotion) return;
@@ -39,13 +36,15 @@ export function BackgroundGrid() {
 
     const handlePointerMove = (event: PointerEvent) => {
       if (event.pointerType !== "mouse") return;
-      cursorX.set(event.clientX - GLOW_HALF_SIZE);
-      cursorY.set(event.clientY - GLOW_HALF_SIZE);
-      setIsPointerVisible((prev) => (prev ? prev : true));
+      rawX.set(event.clientX - CURSOR_GLOW_HALF);
+      rawY.set(event.clientY - CURSOR_GLOW_HALF);
+      ringRawX.set(event.clientX - CURSOR_RING_HALF);
+      ringRawY.set(event.clientY - CURSOR_RING_HALF);
+      setIsVisible((prev) => (prev ? prev : true));
     };
 
     const handlePointerLeave = () => {
-      setIsPointerVisible(false);
+      setIsVisible(false);
     };
 
     window.addEventListener("pointermove", handlePointerMove, {
@@ -63,39 +62,49 @@ export function BackgroundGrid() {
         handlePointerLeave
       );
     };
-  }, [cursorX, cursorY, shouldReduceMotion]);
+  }, [rawX, rawY, ringRawX, ringRawY, shouldReduceMotion]);
 
   return (
     <div
       aria-hidden="true"
       className="fixed inset-0 pointer-events-none -z-50 overflow-hidden"
     >
-      {/* Subtle Dot/Grid Matrix */}
-      <div
-        className="absolute inset-0 opacity-[0.035] dark:opacity-[0.06]"
-        style={{
-          backgroundImage:
-            "radial-gradient(currentColor 1px, transparent 1px)",
-          backgroundSize: "28px 28px",
-        }}
-      />
+      {/* Subtle architectural magazine grid lines */}
+      <div className="max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 grid grid-cols-4 lg:grid-cols-12 gap-0 opacity-40">
+        <div className="border-s border-border/35 h-full" />
+        <div className="hidden lg:block lg:col-span-3" />
+        <div className="hidden lg:block border-s border-border/25 h-full lg:col-span-3" />
+        <div className="hidden lg:block border-s border-border/25 h-full lg:col-span-4" />
+        <div className="col-span-3 lg:col-span-1 border-e border-border/35 h-full" />
+      </div>
 
-      {/* Cursor-reactive GPU-composited radial spotlight */}
+      {/* Desktop-only red cursor-follow glow & crisp crosshair ring */}
       {!shouldReduceMotion && (
-        <m.div
-          style={{
-            x: smoothX,
-            y: smoothY,
-            willChange: "transform, opacity",
-          }}
-          animate={{ opacity: isPointerVisible ? 1 : 0 }}
-          transition={{ duration: 0.25, ease: "easeOut" }}
-          className="absolute top-0 left-0 size-[560px] rounded-full bg-gradient-radial from-sky-500/15 via-sky-400/5 to-transparent bg-sky-500/[0.08] dark:bg-sky-400/[0.11] blur-3xl pointer-events-none"
-        />
+        <>
+          <m.div
+            style={{
+              x: glowX,
+              y: glowY,
+              willChange: "transform, opacity",
+            }}
+            animate={{ opacity: isVisible ? 1 : 0 }}
+            transition={{ duration: 0.25, ease: "easeOut" }}
+            className="absolute top-0 left-0 size-[440px] rounded-full bg-primary/[0.06] dark:bg-primary/[0.08] blur-3xl pointer-events-none"
+          />
+          <m.div
+            style={{
+              x: ringX,
+              y: ringY,
+              willChange: "transform, opacity",
+            }}
+            animate={{ opacity: isVisible ? 0.65 : 0 }}
+            transition={{ duration: 0.15, ease: "easeOut" }}
+            className="hidden lg:flex items-center justify-center fixed top-0 left-0 size-7 rounded-full border border-primary/50 pointer-events-none"
+          >
+            <span className="size-1 rounded-full bg-primary" />
+          </m.div>
+        </>
       )}
-
-      {/* Top subtle ambient glow */}
-      <div className="absolute top-0 inset-x-0 mx-auto w-full max-w-6xl h-80 bg-gradient-to-b from-sky-500/10 via-primary/5 to-transparent blur-3xl pointer-events-none" />
     </div>
   );
 }

@@ -7,8 +7,9 @@ import {
   motionValue,
   useInView,
   useReducedMotion,
+  useScroll,
+  useTransform,
 } from "framer-motion";
-import { Gauge, Zap, TrendingDown, CheckCircle2 } from "lucide-react";
 import { useI18n } from "@/context/language-context";
 
 function NumberTicker({
@@ -54,7 +55,7 @@ function NumberTicker({
     <span
       ref={containerRef}
       dir="ltr"
-      className="inline-block font-mono tabular-nums"
+      className="inline-block font-display tabular-nums"
     >
       {prefix}
       <span ref={numberRef}>{value}</span>
@@ -66,125 +67,138 @@ function NumberTicker({
 export function MetricsSection() {
   const { t } = useI18n();
   const shouldReduceMotion = useReducedMotion();
+  const sectionRef = React.useRef<HTMLElement>(null);
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"],
+  });
+  const chapterNumY = useTransform(scrollYProgress, [0, 1], [16, -16]);
 
   const metrics = [
     {
+      index: "01.A",
       value: 35,
       prefix: "+",
       suffix: "%",
       title: t("metrics.item1.title"),
       desc: t("metrics.item1.desc"),
-      icon: <Gauge className="size-5 sm:size-6 text-sky-500" />,
-      detail: "Optimized SWR & Edge Middleware",
+      detail: "SWR & Edge Middleware Pipelines",
     },
     {
+      index: "01.B",
       value: 35,
       prefix: "+",
       suffix: "%",
       title: t("metrics.item2.title"),
       desc: t("metrics.item2.desc"),
-      icon: <Zap className="size-5 sm:size-6 text-emerald-500" />,
       detail: "Binary WebSockets & State Reconciliation",
     },
     {
+      index: "01.C",
       value: 20,
       prefix: "-",
       suffix: "%",
       title: t("metrics.item3.title"),
       desc: t("metrics.item3.desc"),
-      icon: <TrendingDown className="size-5 sm:size-6 text-rose-500" />,
       detail: "Sub-second LCP & Instant Client Routing",
     },
   ];
 
   return (
-    <section id="metrics" className="py-14 sm:py-16 lg:py-22 relative">
+    <section
+      ref={sectionRef}
+      id="about"
+      className="py-16 sm:py-20 lg:py-24 border-b border-border relative"
+    >
+      {/* Preserve #metrics jump compatibility */}
+      <span id="metrics" className="sr-only" />
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
-          <m.div
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.45, ease: "easeOut" }}
-            className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-primary/20 bg-primary/10 text-primary text-xs font-semibold uppercase tracking-wider mb-3"
-          >
-            <CheckCircle2 className="size-3.5" />
-            <span>{t("metrics.badge")}</span>
-          </m.div>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          {/* Sticky Editorial Chapter Column */}
+          <div className="lg:col-span-5 lg:sticky lg:top-24 min-w-0 text-start">
+            <div className="flex items-baseline gap-4 mb-4">
+              <m.span
+                style={shouldReduceMotion ? undefined : { y: chapterNumY }}
+                className="font-display text-6xl sm:text-7xl font-bold leading-none text-primary select-none"
+              >
+                01
+              </m.span>
+              <span className="font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground">
+                {t("metrics.chapter")}
+              </span>
+            </div>
 
-          <m.h2
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.45, delay: 0.08, ease: "easeOut" }}
-            className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-foreground mb-3"
-          >
-            {t("metrics.title")}
-          </m.h2>
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold tracking-tight leading-[1.1] text-foreground mb-4">
+              {t("metrics.title")}
+            </h2>
 
-          <m.p
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.45, delay: 0.14, ease: "easeOut" }}
-            className="text-sm sm:text-base text-muted-foreground"
-          >
-            {t("metrics.subtitle")}
-          </m.p>
-        </div>
+            <p className="text-sm sm:text-base text-muted-foreground leading-relaxed mb-5">
+              {t("metrics.subtitle")}
+            </p>
 
-        {/* 3 Metric Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6">
-          {metrics.map((metric, idx) => (
-            <m.div
-              key={metric.detail}
-              initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              whileHover={shouldReduceMotion ? undefined : { y: -4 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{
-                duration: 0.45,
-                delay: idx * 0.1,
-                ease: "easeOut",
-              }}
-              className="group relative min-w-0 rounded-2xl border border-border/80 bg-card/65 backdrop-blur-md p-6 sm:p-7 hover:border-primary/50 shadow-sm hover:shadow-xl transition-[border-color,box-shadow] duration-300"
-            >
-              <div className="absolute inset-0 rounded-2xl bg-gradient-to-b from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
+            <p className="pt-4 border-t border-border text-xs sm:text-sm text-foreground/85 leading-relaxed">
+              {t("metrics.editorialBio")}
+            </p>
+          </div>
 
-              <div className="relative z-10 flex flex-col h-full text-start">
-                <div className="flex items-center justify-between gap-2 mb-5">
-                  <div className="p-2.5 rounded-xl bg-background/80 border border-border/80 shadow-xs">
-                    {metric.icon}
+          {/* Right Editorial Metric Rows (no glass cards — pure hairline rows) */}
+          <div className="lg:col-span-7 min-w-0">
+            <div className="border-t border-border">
+              {metrics.map((metric, idx) => (
+                <m.article
+                  key={metric.index}
+                  initial={
+                    shouldReduceMotion
+                      ? false
+                      : {
+                          opacity: 0,
+                          y: 16,
+                          clipPath: "inset(0 0 24% 0)",
+                        }
+                  }
+                  whileInView={{
+                    opacity: 1,
+                    y: 0,
+                    clipPath: "inset(0 0 0% 0)",
+                  }}
+                  viewport={{ once: true, amount: 0.25 }}
+                  transition={{
+                    duration: 0.5,
+                    delay: idx * 0.08,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="py-7 sm:py-8 border-b border-border grid grid-cols-1 sm:grid-cols-12 gap-4 sm:gap-6 items-baseline text-start group"
+                >
+                  <div className="sm:col-span-4 min-w-0">
+                    <span className="block font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground mb-1">
+                      {metric.index}
+                    </span>
+                    <div className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-primary">
+                      <NumberTicker
+                        value={metric.value}
+                        prefix={metric.prefix}
+                        suffix={metric.suffix}
+                      />
+                    </div>
                   </div>
-                  <span className="text-[11px] font-mono text-muted-foreground bg-muted/60 px-2.5 py-1 rounded-md">
-                    Production Verified
-                  </span>
-                </div>
 
-                <div className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-foreground mb-1.5 group-hover:text-primary transition-colors">
-                  <NumberTicker
-                    value={metric.value}
-                    prefix={metric.prefix}
-                    suffix={metric.suffix}
-                  />
-                </div>
-
-                <h3 className="text-base sm:text-lg font-bold text-foreground mb-2">
-                  {metric.title}
-                </h3>
-
-                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed flex-grow">
-                  {metric.desc}
-                </p>
-
-                <div className="mt-5 pt-3.5 border-t border-border/60 flex items-center gap-2 text-xs font-mono text-muted-foreground/90">
-                  <span className="size-1.5 rounded-full bg-emerald-500 shrink-0" />
-                  <span className="truncate">{metric.detail}</span>
-                </div>
-              </div>
-            </m.div>
-          ))}
+                  <div className="sm:col-span-8 min-w-0">
+                    <h3 className="font-display text-xl sm:text-2xl font-semibold text-foreground mb-2 group-hover:text-primary transition-colors">
+                      {metric.title}
+                    </h3>
+                    <p className="text-sm text-muted-foreground leading-relaxed mb-3">
+                      {metric.desc}
+                    </p>
+                    <span className="inline-block font-mono text-[11px] uppercase tracking-[0.12em] text-muted-foreground border-b border-primary/40 pb-0.5">
+                      {metric.detail}
+                    </span>
+                  </div>
+                </m.article>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </section>
