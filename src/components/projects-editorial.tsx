@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import Image from "next/image";
 import {
   m,
   useReducedMotion,
@@ -24,6 +25,7 @@ interface ProjectCardItem {
   isPrivate?: boolean;
   repoUrl?: string;
   demoUrl?: string;
+  imageUrls?: readonly string[];
 }
 
 const PROJECTS: readonly ProjectCardItem[] = [
@@ -49,8 +51,12 @@ const PROJECTS: readonly ProjectCardItem[] = [
       "projects.eshare.tag2",
       "projects.eshare.tag3",
     ],
-    repoUrl: "https://github.com/MMarzoo",
-    demoUrl: "https://github.com/MMarzoo",
+    repoUrl: "https://github.com/MMarzoo/Eshare-Books",
+    imageUrls: [
+      "/projects/29d79770-8603-4187-91e3-b733bf5c34ea.jpg",
+      "/projects/03c4a5fa-c00d-4116-aa0b-c64f4fd86b12.png",
+      "/projects/26b63e03-6505-4053-897a-b813ecfa3cd9.png",
+    ],
   },
   {
     index: "03",
@@ -85,6 +91,59 @@ const cardItemVariants: Variants = {
     },
   },
 };
+
+function ProjectImage({ srcs }: { srcs: readonly string[] }) {
+  const [active, setActive] = React.useState(0);
+  const timer = React.useRef<number | null>(null);
+  const shouldReduceMotion = useReducedMotion();
+
+  const stopTimer = React.useCallback(() => {
+    if (timer.current !== null) {
+      window.clearInterval(timer.current);
+      timer.current = null;
+    }
+  }, []);
+
+  React.useEffect(() => {
+    return stopTimer;
+  }, [stopTimer]);
+
+  const handleMouseEnter = () => {
+    stopTimer();
+    setActive(0);
+    if (!shouldReduceMotion && srcs.length > 1) {
+      timer.current = window.setInterval(() => {
+        setActive((prev) => (prev + 1) % srcs.length);
+      }, 1200);
+    }
+  };
+
+  const handleMouseLeave = () => {
+    stopTimer();
+    setActive(0);
+  };
+
+  return (
+    <div
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
+      className="relative w-full aspect-[2/1] overflow-hidden rounded-sm border border-border mt-5"
+    >
+      {srcs.map((src, i) => (
+        <Image
+          key={src}
+          src={src}
+          alt={i === active ? `Project screenshot ${i + 1}` : ""}
+          fill
+          sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          className={`object-cover object-top absolute inset-0 transition-opacity duration-500 ${
+            i === active ? "opacity-100" : "opacity-0"
+          }`}
+        />
+      ))}
+    </div>
+  );
+}
 
 export function ProjectsEditorial() {
   const { t } = useI18n();
@@ -177,6 +236,10 @@ export function ProjectsEditorial() {
                 <p className="text-sm text-foreground/85 leading-relaxed rtl:leading-[1.75] mb-6">
                   {t(project.descKey)}
                 </p>
+
+                {project.imageUrls && project.imageUrls.length > 0 && (
+                  <ProjectImage srcs={project.imageUrls} />
+                )}
               </div>
 
               {/* Bottom: Stack Tags & Action Buttons */}

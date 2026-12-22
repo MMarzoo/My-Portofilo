@@ -129,12 +129,12 @@ const translations = {
     "projects.telnova.tag3": "WebSockets",
 
     "projects.eshare.title": "Eshare Books",
-    "projects.eshare.subtitle": "Real-Time Collaborative Community Marketplace",
+    "projects.eshare.subtitle": "Team Project · React Frontend",
     "projects.eshare.desc":
-      "Interactive social library featuring low-latency Socket.io messaging, role-based access control (RBAC), and automated AI content moderation pipelines.",
-    "projects.eshare.tag1": "Socket.io",
-    "projects.eshare.tag2": "Role-Based Routing",
-    "projects.eshare.tag3": "AI Moderation",
+      "Team project: a community marketplace to list, sell, borrow and donate books, with user auth, wishlists, orders and real-time chat. My work was mainly on the React frontend, plus backend work in Node.js and MongoDB.",
+    "projects.eshare.tag1": "React",
+    "projects.eshare.tag2": "Socket.io",
+    "projects.eshare.tag3": "MongoDB",
 
     "projects.mern.title": "MERN E-Commerce",
     "projects.mern.subtitle": "Scalable Digital Storefront & Merchant Suite",
@@ -263,12 +263,12 @@ const translations = {
     "projects.telnova.tag3": "WebSockets",
 
     "projects.eshare.title": "منصة Eshare Books",
-    "projects.eshare.subtitle": "سوق ومكتبة تفاعلية للمجتمعات في الوقت الفعلي",
+    "projects.eshare.subtitle": "مشروع جماعي · واجهة React",
     "projects.eshare.desc":
-      "منصة مجتمعية تتضمن مراسلة فورية باستخدام Socket.io، ونظام تحكم بالصلاحيات حسب الأدوار (RBAC)، وتدقيق محتوى ذكي آلي.",
-    "projects.eshare.tag1": "Socket.io",
-    "projects.eshare.tag2": "توجيه حسب الأدوار",
-    "projects.eshare.tag3": "تدقيق ذكي آلي",
+      "مشروع تيم: منصة لعرض وبيع واستعارة وإهداء الكتب، فيها تسجيل مستخدمين وقائمة أمنيات وطلبات وشات لحظي. شغلي كان أساساً على واجهة React، مع شغل على الباك إند بـ Node.js وMongoDB.",
+    "projects.eshare.tag1": "React",
+    "projects.eshare.tag2": "Socket.io",
+    "projects.eshare.tag3": "MongoDB",
 
     "projects.mern.title": "متجر MERN E-Commerce",
     "projects.mern.subtitle": "منصة تجارة إلكترونية وإدارة تجار متكاملة",
